@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project Cartographer v4.6 Validation Closure Report",
+  "type": "object",
+  "required": [
+    "artifact_type",
+    "schema_version",
+    "run_id",
+    "pr_status",
+    "required_commands",
+    "required_artifacts",
+    "metric_results",
+    "open_exceptions",
+    "open_exception_count",
+    "created_at"
+  ],
+  "properties": {
+    "artifact_type": { "const": "project-cartographer-v46-validation-closure-report" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string" },
+    "pr_status": { "type": "object" },
+    "required_commands": { "type": "array" },
+    "required_artifacts": { "type": "array" },
+    "metric_results": { "type": "object" },
+    "open_exceptions": { "type": "array" },
+    "open_exception_count": { "type": "integer", "minimum": 0 },
+    "created_at": { "type": "string" }
+  }
+}

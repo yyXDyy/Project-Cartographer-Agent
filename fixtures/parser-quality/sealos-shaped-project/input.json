@@ -1,0 +1,44 @@
+{
+  "artifact_type": "project-cartographer-input",
+  "schema_version": "project-cartographer-v1",
+  "run_id": "fixture-sealos-shaped-project",
+  "mode": "path_bootstrap",
+  "target": {
+    "target_type": "local_repo",
+    "path": "fixtures/parser-quality/sealos-shaped-project",
+    "github_url": null,
+    "ref": null
+  },
+  "scope": {
+    "scope_mode": "path_scope",
+    "scope_paths": [
+      "frontend/desktop",
+      "controllers/job/heartbeat",
+      "frontend/packages/shared"
+    ],
+    "base_ref": null,
+    "head_ref": null,
+    "prior_project_map_run": null
+  },
+  "index": {
+    "requested_depth": "deep",
+    "allow_deep_index": true,
+    "max_candidate_source_files": 1000,
+    "max_wall_clock_minutes": 10
+  },
+  "consumer_agents": [
+    "code-surgeon",
+    "integration-inspector",
+    "customer-advocate"
+  ],
+  "human_gate": {
+    "required_on_deep_index": true,
+    "required_on_scope_narrowing": true,
+    "timeout_minutes": 30,
+    "default_on_timeout": "inventory_only"
+  },
+  "output": {
+    "run_dir": "runs/sealos-shaped-project",
+    "final_answer_from_manifest_only": true
+  }
+}

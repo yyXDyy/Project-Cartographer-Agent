@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Human Gate Work Order",
+  "type": "object",
+  "required": [
+    "artifact_type",
+    "schema_version",
+    "run_id",
+    "trigger_codes",
+    "severity",
+    "current_scope",
+    "blocking_metrics",
+    "unknown_regions",
+    "affected_consumer_agents",
+    "allowed_decisions",
+    "default_on_timeout",
+    "timeout_minutes",
+    "operator_questions",
+    "gate_reason_summary",
+    "recommended_decision",
+    "decision_matrix",
+    "scope_path_metric_impacts",
+    "scope_path_overlap_analysis",
+    "scope_recommendation_strategy",
+    "recommended_next_action",
+    "resume_input_template_ref",
+    "operator_decision_schema_ref",
+    "resume_command_template"
+  ],
+  "properties": {
+    "artifact_type": { "const": "human-gate-work-order-project-cartographer" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string" },
+    "trigger_codes": { "type": "array", "items": { "type": "string" } },
+    "severity": { "enum": ["blocking", "gate_required", "warning"] },
+    "current_scope": { "type": "object" },
+    "blocking_metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["metric", "actual", "target"],
+        "properties": {
+          "metric": { "type": "string" },
+          "actual": { "type": "number" },
+          "target": { "type": "number" }
+        }
+      }
+    },
+    "unknown_regions": { "type": "array", "items": { "type": "string" } },
+    "affected_consumer_agents": { "type": "array", "items": { "type": "string" } },
+    "allowed_decisions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": ["approve_deep_index", "approve_with_scope", "inventory_only", "request_changes", "reject", "veto"]
+      }
+    },
+    "default_on_timeout": { "type": "string" },
+    "timeout_minutes": { "type": "number" },
+    "operator_questions": { "type": "array" },
+    "gate_reason_summary": { "type": "string", "minLength": 20 },
+    "recommended_decision": {
+      "enum": ["approve_deep_index", "approve_with_scope", "inventory_only", "request_changes", "reject", "veto"]
+    },
+    "decision_matrix": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["decision", "effect", "risk", "next_action"],
+        "properties": {
+          "decision": {
+            "enum": ["approve_deep_index", "approve_with_scope", "inventory_only", "request_changes", "reject", "veto"]
+          },
+          "effect": { "type": "string", "minLength": 10 },
+          "risk": { "type": "string", "minLength": 10 },
+          "next_action": { "type": "object" }
+        }
+      }
+    },
+    "recommended_scope_paths": { "type": "array", "items": { "type": "string" } },
+    "recommended_scope_path_rank_reasons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "rank", "reasons", "artifact_refs"],
+        "properties": {
+          "path": { "type": "string" },
+          "rank": { "type": "integer", "minimum": 1 },
+          "reasons": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "artifact_refs": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "source_refs": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "scope_path_metric_impacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "expected_metric_impacts", "impact_basis"],
+        "properties": {
+          "path": { "type": "string" },
+          "expected_metric_impacts": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "impact_basis": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["basis", "candidate_count", "artifact_refs"],
+              "properties": {
+                "basis": {
+                  "enum": [
+                    "entrypoint_candidate_count_gt_zero",
+                    "contract_source_candidate_count_gt_zero",
+                    "data_object_candidate_count_gt_zero",
+                    "external_dependency_candidate_count_gt_zero",
+                    "unknown_region_overlap_true",
+                    "requested_graybox_scope_match",
+                    "requested_whitebox_scope_match",
+                    "requested_blackbox_scope_match"
+                  ]
+                },
+                "candidate_count": { "type": "number", "exclusiveMinimum": 0 },
+                "artifact_refs": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "scope_path_overlap_analysis": {
+      "type": "object",
+      "required": ["top_n_has_parent_child_overlap", "overlap_pairs", "removed_candidates"],
+      "properties": {
+        "top_n_has_parent_child_overlap": { "type": "boolean" },
+        "overlap_pairs": { "type": "array" },
+        "removed_candidates": { "type": "array" }
+      }
+    },
+    "scope_recommendation_strategy": {
+      "enum": ["non_overlapping_top_n", "overlap_allowed_with_reason", "fallback_structural_density"]
+    },
+    "recommended_next_action": {
+      "type": "object",
+      "required": ["decision", "script", "input_patch", "expected_output_dir"],
+      "properties": {
+        "decision": {
+          "enum": ["approve_deep_index", "approve_with_scope", "inventory_only", "request_changes", "reject", "veto"]
+        },
+        "script": { "type": "string" },
+        "input_patch": { "type": "object" },
+        "expected_output_dir": { "type": "string" }
+      }
+    },
+    "resume_input_template_ref": { "type": "string" },
+    "operator_decision_schema_ref": { "type": "string" },
+    "resume_command_template": { "type": "string", "minLength": 20 }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project Cartographer Map Budget Report",
+  "type": "object",
+  "required": ["artifact_type", "schema_version", "run_id", "created_at", "budget", "important_root_files", "ranked_items", "metrics"],
+  "properties": {
+    "artifact_type": { "const": "map-budget-report" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "minLength": 1 },
+    "budget": {
+      "type": "object",
+      "required": ["configured_target_tokens", "target_tokens", "actual_tokens", "rendered_payload_chars", "estimator", "fit_error", "tolerance"],
+      "properties": {
+        "configured_target_tokens": { "type": "number", "minimum": 1 },
+        "target_tokens": { "type": "number", "minimum": 1 },
+        "actual_tokens": { "type": "number", "minimum": 0 },
+        "rendered_payload_chars": { "type": "number", "minimum": 0 },
+        "estimator": { "const": "ceil_chars_div_4" },
+        "fit_error": { "type": "number", "minimum": 0 },
+        "tolerance": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "important_root_files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "kind", "source_ref"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "kind": {
+            "enum": [
+              "readme",
+              "doc_index",
+              "package_manifest",
+              "workspace_manifest",
+              "language_manifest",
+              "ci_config",
+              "container_config",
+              "deploy_config",
+              "api_schema",
+              "security_policy",
+              "test_config",
+              "build_config",
+              "lint_config",
+              "license"
+            ]
+          },
+          "source_ref": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "ranked_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item_id", "artifact_ref", "rank", "score", "rank_reasons", "source_refs"],
+        "properties": {
+          "item_id": { "type": "string", "minLength": 1 },
+          "artifact_ref": { "type": "string", "minLength": 1 },
+          "rank": { "type": "number", "minimum": 1 },
+          "score": { "type": "number", "minimum": 0, "maximum": 1 },
+          "rank_reasons": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "enum": [
+                "manifest",
+                "readme",
+                "route_pattern",
+                "exported_symbol",
+                "definition_reference",
+                "import_fan_in",
+                "test_reference",
+                "consumer_target",
+                "config_entry",
+                "changed_path"
+              ]
+            }
+          },
+          "source_refs": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": ["map_budget_fit_error", "ranked_item_source_ref_resolution_rate", "rank_reason_coverage"],
+      "properties": {
+        "map_budget_fit_error": { "type": "number", "minimum": 0 },
+        "important_root_file_recall": { "type": "number", "minimum": 0, "maximum": 1 },
+        "ranked_item_source_ref_resolution_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "rank_reason_coverage": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}

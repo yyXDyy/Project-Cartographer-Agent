@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project Cartographer Failure Code Registry",
+  "type": "object",
+  "required": ["artifact_type", "schema_version", "created_at", "registry_id", "failure_codes"],
+  "properties": {
+    "artifact_type": { "const": "project-cartographer-failure-code-registry" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "created_at": { "type": "string", "minLength": 1 },
+    "registry_id": { "type": "string", "minLength": 1 },
+    "failure_codes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["code", "category", "severity", "trigger"],
+        "properties": {
+          "code": { "type": "string", "minLength": 1 },
+          "category": { "type": "string", "minLength": 1 },
+          "severity": { "enum": ["blocking", "gate_required", "warning"] },
+          "trigger": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

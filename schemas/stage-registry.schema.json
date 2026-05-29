@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project Cartographer Stage Registry",
+  "type": "object",
+  "required": [
+    "artifact_type",
+    "schema_version",
+    "created_at",
+    "registry_id",
+    "required_stages",
+    "required_artifacts",
+    "required_metrics"
+  ],
+  "properties": {
+    "artifact_type": { "const": "project-cartographer-stage-registry" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "created_at": { "type": "string", "minLength": 1 },
+    "registry_id": { "type": "string", "minLength": 1 },
+    "required_stages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "skill",
+          "stage",
+          "required_in_modes",
+          "owner_script",
+          "migration_status",
+          "input_artifacts",
+          "output_artifacts",
+          "metrics",
+          "failure_codes"
+        ],
+        "properties": {
+          "skill": { "type": "string", "minLength": 1 },
+          "stage": { "type": "string", "minLength": 1 },
+          "required_in_modes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "enum": ["inventory_only", "project_bootstrap", "path_bootstrap", "github_bootstrap", "refill_scope", "deterministic_audit"]
+            }
+          },
+          "owner_script": { "type": "string", "minLength": 1 },
+          "migration_status": { "enum": ["centralized", "stage_module", "exempt"] },
+          "doc_sync_exempt": { "type": "boolean" },
+          "doc_sync_exempt_reason": { "type": "string" },
+          "input_artifacts": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "output_artifacts": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "metrics": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "failure_codes": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    },
+    "required_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["mode", "artifacts"],
+        "properties": {
+          "mode": { "enum": ["inventory_only", "project_bootstrap", "path_bootstrap", "github_bootstrap", "refill_scope", "deterministic_audit"] },
+          "artifacts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["artifact", "primary_owner_stage", "schema", "required"],
+              "properties": {
+                "artifact": { "type": "string", "minLength": 1 },
+                "primary_owner_stage": { "type": "string", "minLength": 1 },
+                "schema": { "type": "string", "minLength": 1 },
+                "required": { "type": "boolean" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "required_metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["mode", "metrics"],
+        "properties": {
+          "mode": { "enum": ["inventory_only", "project_bootstrap", "path_bootstrap", "github_bootstrap", "refill_scope", "deterministic_audit"] },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["metric", "owner_stage", "required"],
+              "properties": {
+                "metric": { "type": "string", "minLength": 1 },
+                "owner_stage": { "type": "string", "minLength": 1 },
+                "required": { "type": "boolean" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

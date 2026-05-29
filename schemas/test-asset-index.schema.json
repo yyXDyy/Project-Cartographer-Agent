@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Test Asset Index",
+  "type": "object",
+  "required": ["artifact_type", "schema_version", "run_id", "test_assets"],
+  "properties": {
+    "artifact_type": { "const": "test-asset-index" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string" },
+    "test_assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["test_asset_id", "module_id", "test_type", "path", "covered_entrypoint_refs", "covered_data_object_refs", "source_refs", "confidence"],
+        "properties": {
+          "test_asset_id": { "type": "string", "minLength": 1 },
+          "module_id": { "type": "string", "minLength": 1 },
+          "test_type": { "enum": ["unit", "integration", "e2e", "fixture", "mock", "unknown"] },
+          "path": { "type": "string", "minLength": 1 },
+          "covered_entrypoint_refs": { "type": "array", "items": { "type": "string" } },
+          "covered_data_object_refs": { "type": "array", "items": { "type": "string" } },
+          "source_refs": { "type": "array", "items": { "type": "string" } },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    }
+  }
+}

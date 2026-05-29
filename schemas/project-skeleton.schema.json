@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project Skeleton",
+  "type": "object",
+  "required": ["artifact_type", "schema_version", "run_id", "roots"],
+  "properties": {
+    "artifact_type": { "const": "project-skeleton" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string" },
+    "roots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["root_id", "path", "root_type", "detected_languages", "build_indicators", "entrypoint_family_refs", "confidence", "source_refs"],
+        "properties": {
+          "root_id": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "minLength": 1 },
+          "root_type": { "enum": ["service", "app", "package", "library", "infra", "docs", "unknown"] },
+          "detected_languages": { "type": "array", "items": { "type": "string" } },
+          "build_indicators": { "type": "array", "items": { "type": "string" } },
+          "entrypoint_family_refs": { "type": "array", "items": { "type": "string" } },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "source_refs": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

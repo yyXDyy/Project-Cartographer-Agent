@@ -1,0 +1,52 @@
+{
+  "contracts": [
+    {
+      "id": "ts:contract:user-create-schema",
+      "path": "src/schemas/user-contract.ts",
+      "schema_name": "UserCreateSchema",
+      "contract_kind": "zod_schema"
+    },
+    {
+      "id": "ts:contract:user-create-request",
+      "path": "src/schemas/user-contract.ts",
+      "symbol_name": "UserCreateRequest",
+      "contract_kind": "request_type"
+    },
+    {
+      "id": "ts:contract:user-create-response",
+      "path": "src/schemas/user-contract.ts",
+      "symbol_name": "UserCreateResponse",
+      "contract_kind": "response_type"
+    },
+    {
+      "id": "ts:contract:order-create-request",
+      "path": "src/schemas/order-contract.ts",
+      "symbol_name": "OrderCreateRequest",
+      "contract_kind": "request_type"
+    },
+    {
+      "id": "ts:contract:order-create-response",
+      "path": "src/schemas/order-contract.ts",
+      "symbol_name": "OrderCreateResponse",
+      "contract_kind": "response_type"
+    },
+    {
+      "id": "ts:contract:report-create-request",
+      "path": "src/schemas/report-contract.ts",
+      "symbol_name": "ReportCreateRequest",
+      "contract_kind": "request_type"
+    },
+    {
+      "id": "ts:contract:report-create-response",
+      "path": "src/schemas/report-contract.ts",
+      "symbol_name": "ReportCreateResponse",
+      "contract_kind": "response_type"
+    },
+    {
+      "id": "ts:contract:report-status-response",
+      "path": "src/schemas/report-contract.ts",
+      "symbol_name": "ReportStatusResponse",
+      "contract_kind": "response_type"
+    }
+  ]
+}

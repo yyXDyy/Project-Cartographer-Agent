@@ -1,0 +1,8 @@
+{
+  "entrypoints": [
+    {
+      "id": "malformed:missing-semantic-id",
+      "path": "server.ts"
+    }
+  ]
+}

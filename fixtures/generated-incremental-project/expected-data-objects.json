@@ -1,0 +1,9 @@
+{
+  "data_objects": [
+    {
+      "id": "expected:user-request-object",
+      "path": "app/types.ts",
+      "symbol_name": "UserRequest"
+    }
+  ]
+}

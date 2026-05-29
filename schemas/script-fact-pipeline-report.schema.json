@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project Cartographer Script Fact Pipeline Report",
+  "type": "object",
+  "required": ["artifact_type", "schema_version", "run_id", "stages", "metrics"],
+  "properties": {
+    "artifact_type": { "const": "script-fact-pipeline-report" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "stages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["stage", "status", "command_refs", "input_refs", "output_refs", "elapsed_ms"],
+        "properties": {
+          "stage": {
+            "enum": ["scope", "search", "collect", "process", "security", "metrics", "output", "validate"]
+          },
+          "status": { "enum": ["completed", "skipped", "blocked"] },
+          "enabled": { "type": "boolean" },
+          "checks": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "enabled_checks": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "omitted_checks": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "command_refs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "input_refs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "output_refs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "elapsed_ms": { "type": "number", "minimum": 0 },
+          "skipped_reason": { "type": "string", "minLength": 1 },
+          "skipped_items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["path", "reason", "source"],
+              "properties": {
+                "path": { "type": "string", "minLength": 1 },
+                "reason": { "type": "string", "minLength": 1 },
+                "source": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "sensitive_path_scan": {
+            "type": "object",
+            "required": ["patterns", "matched_candidates"],
+            "properties": {
+              "patterns": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+              "matched_candidates": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["path", "classification", "reason"],
+                  "properties": {
+                    "path": { "type": "string", "minLength": 1 },
+                    "classification": { "type": "string", "minLength": 1 },
+                    "reason": { "type": "string", "minLength": 1 }
+                  }
+                }
+              }
+            }
+          },
+          "findings": { "type": "array" }
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "required_pipeline_stage_coverage",
+        "skipped_reason_coverage",
+        "pipeline_command_ref_resolution_rate",
+        "mutation_guard_recorded",
+        "sensitive_path_scan_recorded"
+      ],
+      "properties": {
+        "required_pipeline_stage_coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "skipped_reason_coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "pipeline_command_ref_resolution_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "mutation_guard_recorded": { "type": "number", "minimum": 0, "maximum": 1 },
+        "sensitive_path_scan_recorded": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}

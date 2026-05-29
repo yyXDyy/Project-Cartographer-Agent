@@ -1,0 +1,52 @@
+{
+  "dependencies": [
+    {
+      "id": "go:dep:chi",
+      "from_path": "go.mod",
+      "external_package": "github.com/go-chi/chi/v5",
+      "dependency_kind": "manifest_dependency"
+    },
+    {
+      "id": "go:dep:gin",
+      "from_path": "go.mod",
+      "external_package": "github.com/gin-gonic/gin",
+      "dependency_kind": "manifest_dependency"
+    },
+    {
+      "id": "go:dep:net-http",
+      "from_path": "cmd/api/main.go",
+      "external_package": "net/http",
+      "dependency_kind": "stdlib_import"
+    },
+    {
+      "id": "go:dep:main-http",
+      "from_path": "cmd/api/main.go",
+      "to_path": "internal/http/nethttp.go",
+      "dependency_kind": "local_import"
+    },
+    {
+      "id": "go:dep:http-service",
+      "from_path": "internal/http/nethttp.go",
+      "to_path": "internal/service/user_service.go",
+      "dependency_kind": "local_import"
+    },
+    {
+      "id": "go:dep:service-model",
+      "from_path": "internal/service/user_service.go",
+      "to_path": "internal/model/user.go",
+      "dependency_kind": "local_import"
+    },
+    {
+      "id": "go:dep:repository-model",
+      "from_path": "internal/repository/report_repository.go",
+      "to_path": "internal/model/user.go",
+      "dependency_kind": "local_import"
+    },
+    {
+      "id": "go:dep:service-repository",
+      "from_path": "internal/service/user_service.go",
+      "to_path": "internal/repository/report_repository.go",
+      "dependency_kind": "local_import"
+    }
+  ]
+}

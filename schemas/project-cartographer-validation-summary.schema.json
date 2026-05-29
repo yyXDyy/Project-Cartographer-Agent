@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project Cartographer Validation Summary",
+  "type": "object",
+  "required": [
+    "artifact_type",
+    "schema_version",
+    "run_id",
+    "created_at",
+    "validate_run_passed",
+    "validated_artifacts",
+    "metrics",
+    "metrics_source_ref",
+    "execution_summary",
+    "summary",
+    "validator_version"
+  ],
+  "properties": {
+    "artifact_type": { "const": "project-cartographer-validation-summary" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "minLength": 1 },
+    "validate_run_passed": { "type": "boolean" },
+    "validated_artifacts": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "metrics": { "type": "object" },
+    "metrics_source_ref": { "const": "completeness-gate-report.json#/metrics" },
+    "execution_summary": {
+      "type": "object",
+      "required": [
+        "adapter_input_generated",
+        "runner_completed",
+        "validate_run_completed",
+        "validate_run_status",
+        "final_summary_rendered",
+        "final_summary_validated",
+        "human_gate_detected",
+        "auto_followup_run_performed"
+      ],
+      "properties": {
+        "adapter_input_generated": { "type": "boolean" },
+        "runner_completed": { "type": "boolean" },
+        "validate_run_completed": { "type": "boolean" },
+        "validate_run_status": { "enum": ["passed", "failed"] },
+        "final_summary_rendered": { "type": "boolean" },
+        "final_summary_validated": { "type": "boolean" },
+        "human_gate_detected": { "type": "boolean" },
+        "auto_followup_run_performed": { "type": "boolean" }
+      }
+    },
+    "summary": { "type": "string", "minLength": 20 },
+    "validator_version": { "type": "string", "minLength": 1 }
+  }
+}

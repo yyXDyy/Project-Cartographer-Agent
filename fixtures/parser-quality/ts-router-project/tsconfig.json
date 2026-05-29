@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@schemas/*": ["src/schemas/*"],
+      "@models/*": ["src/models/*"]
+    }
+  },
+  "include": ["app", "pages", "src"]
+}

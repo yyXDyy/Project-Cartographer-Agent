@@ -1,0 +1,12 @@
+{
+  "schema_version": "project-cartographer-v1",
+  "skills": [
+    "orchestrator",
+    "intake-and-scope",
+    "repository-indexing",
+    "module-cartography",
+    "semantic-indexing",
+    "view-generation",
+    "governance"
+  ]
+}

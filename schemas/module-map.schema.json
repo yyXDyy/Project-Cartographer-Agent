@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Module Map",
+  "type": "object",
+  "required": ["artifact_type", "schema_version", "run_id", "created_at", "modules"],
+  "properties": {
+    "artifact_type": { "const": "module-map" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "minLength": 1 },
+    "modules": { "type": "array", "items": { "$ref": "#/$defs/module" } }
+  },
+  "$defs": {
+    "module": {
+      "type": "object",
+      "required": ["module_id", "name", "root_paths", "module_type", "domain_candidates", "entrypoint_refs", "contract_source_refs", "data_object_refs", "external_dependency_refs", "test_asset_refs", "unknowns", "confidence", "source_refs"],
+      "properties": {
+        "module_id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "root_paths": { "type": "array", "items": { "type": "string" } },
+        "module_type": { "enum": ["service", "app", "package", "library", "infra", "unknown"] },
+        "domain_candidates": { "type": "array", "items": { "$ref": "#/$defs/domain_candidate" } },
+        "entrypoint_refs": { "type": "array", "items": { "type": "string" } },
+        "contract_source_refs": { "type": "array", "items": { "type": "string" } },
+        "data_object_refs": { "type": "array", "items": { "type": "string" } },
+        "external_dependency_refs": { "type": "array", "items": { "type": "string" } },
+        "test_asset_refs": { "type": "array", "items": { "type": "string" } },
+        "unknowns": { "type": "array", "items": { "type": "string" } },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "source_refs": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "domain_candidate": {
+      "type": "object",
+      "required": ["label", "confidence", "source_refs"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "source_refs": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

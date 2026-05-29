@@ -1,0 +1,472 @@
+{
+  "artifact_type": "project-cartographer-stage-registry",
+  "schema_version": "project-cartographer-v1",
+  "created_at": "2026-05-28T00:00:00.000Z",
+  "registry_id": "project-cartographer-stage-registry-v3-pr15a",
+  "required_stages": [
+    {
+      "skill": "intake-and-scope",
+      "stage": "task_intake",
+      "required_in_modes": [
+        "inventory_only",
+        "project_bootstrap",
+        "path_bootstrap",
+        "github_bootstrap"
+      ],
+      "owner_script": "scripts/stages/task-intake.mjs",
+      "migration_status": "stage_module",
+      "input_artifacts": [],
+      "output_artifacts": [
+        "project-cartographer-input.json"
+      ],
+      "metrics": [],
+      "failure_codes": [
+        "stage_ownership.required_stage_missing"
+      ]
+    },
+    {
+      "skill": "intake-and-scope",
+      "stage": "runtime_admission",
+      "required_in_modes": [
+        "inventory_only",
+        "project_bootstrap",
+        "path_bootstrap",
+        "github_bootstrap"
+      ],
+      "owner_script": "scripts/stages/runtime-admission.mjs",
+      "migration_status": "stage_module",
+      "input_artifacts": [
+        "project-cartographer-input.json"
+      ],
+      "output_artifacts": [
+        "project-cartographer-run.json"
+      ],
+      "metrics": [],
+      "failure_codes": [
+        "stage_ownership.required_stage_missing"
+      ]
+    },
+    {
+      "skill": "intake-and-scope",
+      "stage": "scope_admission",
+      "required_in_modes": [
+        "inventory_only",
+        "project_bootstrap",
+        "path_bootstrap",
+        "github_bootstrap"
+      ],
+      "owner_script": "scripts/stages/scope-admission.mjs",
+      "migration_status": "stage_module",
+      "input_artifacts": [
+        "project-cartographer-input.json"
+      ],
+      "output_artifacts": [
+        "scope-admission.json"
+      ],
+      "metrics": [],
+      "failure_codes": [
+        "stage_ownership.required_stage_missing"
+      ]
+    },
+    {
+      "skill": "repository-indexing",
+      "stage": "repository_indexing",
+      "required_in_modes": [
+        "inventory_only",
+        "project_bootstrap",
+        "path_bootstrap",
+        "github_bootstrap"
+      ],
+      "owner_script": "scripts/stages/repository-indexing.mjs",
+      "migration_status": "stage_module",
+      "input_artifacts": [
+        "project-cartographer-input.json"
+      ],
+      "output_artifacts": [
+        "repository-index.json"
+      ],
+      "metrics": [
+        "repository_index_coverage_rate"
+      ],
+      "failure_codes": [
+        "stage_ownership.required_stage_missing"
+      ]
+    },
+    {
+      "skill": "repository-indexing",
+      "stage": "skeleton_build",
+      "required_in_modes": [
+        "inventory_only",
+        "project_bootstrap",
+        "path_bootstrap",
+        "github_bootstrap"
+      ],
+      "owner_script": "scripts/stages/skeleton-build.mjs",
+      "migration_status": "stage_module",
+      "input_artifacts": [
+        "repository-index.json"
+      ],
+      "output_artifacts": [
+        "project-skeleton.json"
+      ],
+      "metrics": [
+        "module_map_coverage_rate"
+      ],
+      "failure_codes": [
+        "stage_ownership.required_stage_missing"
+      ]
+    },
+    {
+      "skill": "repository-indexing",
+      "stage": "exclusion_and_unknown_analysis",
+      "required_in_modes": [
+        "inventory_only",
+        "project_bootstrap",
+        "path_bootstrap",
+        "github_bootstrap"
+      ],
+      "owner_script": "scripts/stages/exclusion-and-unknown-analysis.mjs",
+      "migration_status": "stage_module",
+      "input_artifacts": [
+        "repository-index.json"
+      ],
+      "output_artifacts": [
+        "unknown-region-report.json"
+      ],
+      "metrics": [
+        "unknown_region_rate",
+        "unknown_region_consumer_impact_coverage_rate",
+        "high_impact_unknown_count"
+      ],
+      "failure_codes": [
+        "stage_ownership.required_stage_missing"
+      ]
+    },
+    {
+      "skill": "module-cartography",
+      "stage": "module_classification",
+      "required_in_modes": [
+        "inventory_only",
+        "project_bootstrap",
+        "path_bootstrap",
+        "github_bootstrap"
+      ],
+      "owner_script": "scripts/stages/module-classification.mjs",
+      "migration_status": "stage_module",
+      "input_artifacts": [
+        "repository-index.json",
+        "project-skeleton.json"
+      ],
+      "output_artifacts": [
+        "module-map.json"
+      ],
+      "metrics": [
+        "module_map_coverage_rate"
+      ],
+      "failure_codes": [
+        "stage_ownership.required_stage_missing"
+      ]
+    },
+    {
+      "skill": "module-cartography",
+      "stage": "entrypoint_discovery",
+      "required_in_modes": [
+        "inventory_only",
+        "project_bootstrap",
+        "path_bootstrap",
+        "github_bootstrap"
+      ],
+      "owner_script": "scripts/stages/entrypoint-discovery.mjs",
+      "migration_status": "stage_module",
+      "input_artifacts": [
+        "module-map.json"
+      ],
+      "output_artifacts": [
+        "entrypoint-map.json"
+      ],
+      "metrics": [
+        "entrypoint_detection_rate"
+      ],
+      "failure_codes": [
+        "stage_ownership.required_stage_missing"
+      ]
+    },
+    {
+      "skill": "module-cartography",
+      "stage": "external_dependency_discovery",
+      "required_in_modes": [
+        "inventory_only",
+        "project_bootstrap",
+        "path_bootstrap",
+        "github_bootstrap"
+      ],
+      "owner_script": "scripts/stages/external-dependency-discovery.mjs",
+      "migration_status": "stage_module",
+      "input_artifacts": [
+        "module-map.json"
+      ],
+      "output_artifacts": [
+        "external-dependency-index.json"
+      ],
+      "metrics": [
+        "external_dependency_detection_rate"
+      ],
+      "failure_codes": [
+        "stage_ownership.required_stage_missing"
+      ]
+    },
+    {
+      "skill": "semantic-indexing",
+      "stage": "contract_source_indexing",
+      "required_in_modes": [
+        "inventory_only",
+        "project_bootstrap",
+        "path_bootstrap",
+        "github_bootstrap"
+      ],
+      "owner_script": "scripts/stages/contract-source-indexing.mjs",
+      "migration_status": "stage_module",
+      "input_artifacts": [
+        "entrypoint-map.json",
+        "module-map.json"
+      ],
+      "output_artifacts": [
+        "contract-source-index.json"
+      ],
+      "metrics": [
+        "contract_source_detection_rate"
+      ],
+      "failure_codes": [
+        "stage_ownership.required_stage_missing"
+      ]
+    },
+    {
+      "skill": "semantic-indexing",
+      "stage": "data_object_indexing",
+      "required_in_modes": [
+        "inventory_only",
+        "project_bootstrap",
+        "path_bootstrap",
+        "github_bootstrap"
+      ],
+      "owner_script": "scripts/stages/data-object-indexing.mjs",
+      "migration_status": "stage_module",
+      "input_artifacts": [
+        "module-map.json"
+      ],
+      "output_artifacts": [
+        "data-object-index.json"
+      ],
+      "metrics": [
+        "data_object_detection_rate"
+      ],
+      "failure_codes": [
+        "stage_ownership.required_stage_missing"
+      ]
+    },
+    {
+      "skill": "semantic-indexing",
+      "stage": "test_asset_indexing",
+      "required_in_modes": [
+        "inventory_only",
+        "project_bootstrap",
+        "path_bootstrap",
+        "github_bootstrap"
+      ],
+      "owner_script": "scripts/stages/test-asset-indexing.mjs",
+      "migration_status": "stage_module",
+      "input_artifacts": [
+        "module-map.json"
+      ],
+      "output_artifacts": [
+        "test-asset-index.json"
+      ],
+      "metrics": [
+        "test_asset_index_present"
+      ],
+      "failure_codes": [
+        "stage_ownership.required_stage_missing"
+      ]
+    },
+    {
+      "skill": "view-generation",
+      "stage": "consumer_view_generation",
+      "required_in_modes": [
+        "inventory_only",
+        "project_bootstrap",
+        "path_bootstrap",
+        "github_bootstrap"
+      ],
+      "owner_script": "scripts/stages/consumer-view-generation.mjs",
+      "migration_status": "stage_module",
+      "input_artifacts": [
+        "module-map.json",
+        "entrypoint-map.json",
+        "contract-source-index.json",
+        "data-object-index.json",
+        "external-dependency-index.json",
+        "unknown-region-report.json"
+      ],
+      "output_artifacts": [
+        "whitebox-context-view.json",
+        "graybox-context-view.json",
+        "blackbox-context-view.json",
+        "whitebox-context-admission.template.json",
+        "graybox-context-admission.template.json",
+        "blackbox-context-admission.template.json",
+        "whitebox-context-admission.json",
+        "graybox-context-admission.json",
+        "blackbox-context-admission.json"
+      ],
+      "metrics": [
+        "consumer_view_generation_rate",
+        "consumer_view_ref_resolution_rate"
+      ],
+      "failure_codes": [
+        "stage_ownership.required_stage_missing"
+      ]
+    },
+    {
+      "skill": "governance",
+      "stage": "completeness_gate",
+      "required_in_modes": [
+        "inventory_only",
+        "project_bootstrap",
+        "path_bootstrap",
+        "github_bootstrap"
+      ],
+      "owner_script": "scripts/stages/completeness-gate.mjs",
+      "migration_status": "stage_module",
+      "input_artifacts": [
+        "repository-index.json",
+        "module-map.json",
+        "entrypoint-map.json",
+        "contract-source-index.json",
+        "unknown-region-report.json"
+      ],
+      "output_artifacts": [
+        "completeness-gate-report.json"
+      ],
+      "metrics": [
+        "repository_index_coverage_rate",
+        "unknown_region_rate",
+        "module_map_coverage_rate",
+        "entrypoint_detection_rate",
+        "contract_source_detection_rate"
+      ],
+      "failure_codes": [
+        "stage_ownership.required_stage_missing"
+      ]
+    },
+    {
+      "skill": "governance",
+      "stage": "human_gate",
+      "required_in_modes": [
+        "inventory_only",
+        "project_bootstrap",
+        "path_bootstrap",
+        "github_bootstrap"
+      ],
+      "owner_script": "scripts/stages/human-gate.mjs",
+      "migration_status": "stage_module",
+      "input_artifacts": [
+        "completeness-gate-report.json",
+        "unknown-region-report.json"
+      ],
+      "output_artifacts": [],
+      "metrics": [],
+      "failure_codes": [
+        "stage_ownership.required_stage_missing"
+      ]
+    },
+    {
+      "skill": "governance",
+      "stage": "project_handoff_packet",
+      "required_in_modes": [
+        "inventory_only",
+        "project_bootstrap",
+        "path_bootstrap",
+        "github_bootstrap"
+      ],
+      "owner_script": "scripts/stages/project-handoff-packet.mjs",
+      "migration_status": "stage_module",
+      "input_artifacts": [
+        "project-cartographer-run.json",
+        "project-atlas.json",
+        "dispatch-readiness-by-module.json",
+        "completeness-gate-report.json"
+      ],
+      "output_artifacts": [
+        "project-handoff-packet.json"
+      ],
+      "metrics": [
+        "handoff_packet_schema_valid_rate",
+        "whole_project_handoff_reference_available_rate",
+        "downstream_context_admission_required_rate"
+      ],
+      "failure_codes": [
+        "stage_ownership.required_stage_missing"
+      ]
+    },
+    {
+      "skill": "governance",
+      "stage": "final_answer_manifest",
+      "required_in_modes": [
+        "inventory_only",
+        "project_bootstrap",
+        "path_bootstrap",
+        "github_bootstrap"
+      ],
+      "owner_script": "scripts/stages/final-answer-manifest.mjs",
+      "migration_status": "stage_module",
+      "input_artifacts": [
+        "completeness-gate-report.json",
+        "scope-admission.json",
+        "repository-index.json"
+      ],
+      "output_artifacts": [
+        "project-cartographer-final-answer-manifest.json"
+      ],
+      "metrics": [],
+      "failure_codes": [
+        "stage_ownership.required_stage_missing"
+      ]
+    }
+  ],
+  "required_artifacts": [
+    {
+      "mode": "inventory_only",
+      "artifacts": []
+    },
+    {
+      "mode": "project_bootstrap",
+      "artifacts": []
+    },
+    {
+      "mode": "path_bootstrap",
+      "artifacts": []
+    },
+    {
+      "mode": "github_bootstrap",
+      "artifacts": []
+    }
+  ],
+  "required_metrics": [
+    {
+      "mode": "inventory_only",
+      "metrics": []
+    },
+    {
+      "mode": "project_bootstrap",
+      "metrics": []
+    },
+    {
+      "mode": "path_bootstrap",
+      "metrics": []
+    },
+    {
+      "mode": "github_bootstrap",
+      "metrics": []
+    }
+  ]
+}

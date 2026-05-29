@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Context Admission Template",
+  "type": "object",
+  "required": ["artifact_type", "schema_version", "run_id", "consumer_agent", "view_ref", "required_checks", "allowed_decisions"],
+  "properties": {
+    "artifact_type": { "type": "string" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string" },
+    "consumer_agent": { "type": "string" },
+    "view_ref": { "type": "string" },
+    "required_checks": { "type": "array" },
+    "allowed_decisions": { "type": "array" }
+  }
+}

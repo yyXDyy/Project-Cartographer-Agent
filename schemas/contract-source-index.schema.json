@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Contract Source Index",
+  "type": "object",
+  "required": ["artifact_type", "schema_version", "run_id", "contract_sources"],
+  "properties": {
+    "artifact_type": { "const": "contract-source-index" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string" },
+    "contract_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["contract_id", "module_id", "contract_type", "path", "symbol", "consumer_agents", "source_refs", "confidence"],
+        "properties": {
+          "contract_id": { "type": "string", "minLength": 1 },
+          "module_id": { "type": "string", "minLength": 1 },
+          "contract_type": { "enum": ["openapi", "proto", "route_schema", "zod_schema", "type_definition", "inferred", "unknown"] },
+          "path": { "type": "string", "minLength": 1 },
+          "symbol": { "type": "string", "minLength": 1 },
+          "consumer_agents": {
+            "type": "array",
+            "items": { "enum": ["code-surgeon", "integration-inspector", "customer-advocate"] }
+          },
+          "source_refs": { "type": "array", "items": { "type": "string" } },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    }
+  }
+}

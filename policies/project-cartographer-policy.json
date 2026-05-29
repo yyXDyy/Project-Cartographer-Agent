@@ -1,0 +1,66 @@
+{
+  "artifact_type": "project-cartographer-policy",
+  "schema_version": "project-cartographer-v1",
+  "created_at": "2026-05-28T00:00:00.000Z",
+  "policy_id": "project-cartographer-default-policy",
+  "excluded_path_parts": [
+    "node_modules",
+    "vendor",
+    "dist",
+    "build",
+    "runs",
+    ".cache",
+    ".checkout",
+    ".next",
+    ".turbo",
+    "coverage",
+    "__pycache__",
+    "target",
+    ".git"
+  ],
+  "excluded_file_extensions": [
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".gif",
+    ".webp",
+    ".ico",
+    ".pdf",
+    ".zip",
+    ".gz",
+    ".tar",
+    ".lock"
+  ],
+  "completeness_thresholds": {
+    "repository_index_coverage_rate": 0.95,
+    "unknown_region_rate_max": 0.15,
+    "module_map_coverage_rate": 0.9,
+    "entrypoint_detection_rate": 0.8,
+    "external_dependency_detection_rate": 0.7,
+    "contract_source_detection_rate": 0.7,
+    "data_object_detection_rate": 0.7,
+    "test_asset_index_present": 1,
+    "consumer_view_generation_rate": 1,
+    "consumer_view_ref_resolution_rate": 1,
+    "unknown_region_consumer_impact_coverage_rate": 1
+  },
+  "large_project_thresholds": {
+    "candidate_source_files": 3000,
+    "service_app_module_candidates": 15,
+    "detected_languages": 4,
+    "generated_dependency_exclusion_candidates": 10
+  },
+  "forbidden_final_answer_phrases": [
+    "all code understood",
+    "all integrations covered",
+    "whitebox risk validated",
+    "graybox risk validated",
+    "blackbox risk validated",
+    "quality passed",
+    "release ready",
+    "所有代码已理解",
+    "所有集成已覆盖",
+    "质量通过",
+    "可以发布"
+  ]
+}

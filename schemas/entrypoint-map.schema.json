@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Entrypoint Map",
+  "type": "object",
+  "required": ["artifact_type", "schema_version", "run_id", "created_at", "entrypoints"],
+  "properties": {
+    "artifact_type": { "const": "entrypoint-map" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "minLength": 1 },
+    "entrypoints": { "type": "array", "items": { "$ref": "#/$defs/entrypoint" } }
+  },
+  "$defs": {
+    "entrypoint": {
+      "type": "object",
+      "required": ["entrypoint_id", "module_id", "entrypoint_type", "path", "source_refs", "confidence"],
+      "properties": {
+        "entrypoint_id": { "type": "string", "minLength": 1 },
+        "module_id": { "type": "string", "minLength": 1 },
+        "entrypoint_type": { "enum": ["http_api", "page_route", "cli", "worker", "message_handler", "cron", "controller", "unknown"] },
+        "path": { "type": "string", "minLength": 1 },
+        "symbol": { "type": "string" },
+        "route_or_command": { "type": "string" },
+        "source_refs": { "type": "array", "items": { "type": "string" } },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "route_source": { "type": "string" }
+      }
+    }
+  }
+}

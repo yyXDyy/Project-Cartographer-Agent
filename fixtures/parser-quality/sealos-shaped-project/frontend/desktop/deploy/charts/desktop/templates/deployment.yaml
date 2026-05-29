@@ -1,0 +1,10 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: desktop
+spec:
+  template:
+    spec:
+      containers:
+        - name: desktop
+          image: fixture

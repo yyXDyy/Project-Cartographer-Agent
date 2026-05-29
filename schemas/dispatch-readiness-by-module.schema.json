@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Dispatch Readiness By Module",
+  "type": "object",
+  "required": ["artifact_type", "schema_version", "run_id", "modules"],
+  "properties": {
+    "artifact_type": { "const": "project-cartographer-dispatch-readiness-by-module" },
+    "schema_version": { "type": "string" },
+    "run_id": { "type": "string" },
+    "modules": { "type": "array" },
+    "metrics": { "type": "object" },
+    "created_at": { "type": "string" }
+  }
+}

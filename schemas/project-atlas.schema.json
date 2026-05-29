@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project Atlas",
+  "type": "object",
+  "required": ["artifact_type", "schema_version", "run_id", "target_project", "resolved_commit", "atlas_scope", "modules", "coverage_summary", "claim_boundary"],
+  "properties": {
+    "artifact_type": { "const": "project-cartographer-project-atlas" },
+    "schema_version": { "type": "string" },
+    "run_id": { "type": "string" },
+    "target_project": { "type": "string" },
+    "resolved_commit": { "type": "string" },
+    "atlas_scope": { "type": "object" },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["module_id", "path", "module_type", "status"],
+        "properties": {
+          "module_id": { "type": "string" },
+          "path": { "type": "string" },
+          "module_type": { "type": "string" },
+          "status": { "enum": ["deep_ready", "aggregate_partial", "inventory_only", "unknown", "blocked", "excluded", "not_in_scope"] }
+        }
+      }
+    },
+    "coverage_summary": { "type": "object" },
+    "next_batch_recommendations": { "type": "array" },
+    "claim_boundary": { "type": "object" },
+    "metrics": { "type": "object" },
+    "created_at": { "type": "string" }
+  }
+}

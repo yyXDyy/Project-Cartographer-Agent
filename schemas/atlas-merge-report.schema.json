@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Atlas Merge Report",
+  "type": "object",
+  "required": ["artifact_type", "schema_version", "run_id", "merge_status", "merged_batch_ids", "atlas_ref"],
+  "properties": {
+    "artifact_type": { "const": "project-cartographer-atlas-merge-report" },
+    "schema_version": { "type": "string" },
+    "run_id": { "type": "string" },
+    "merge_status": { "enum": ["passed", "passed_with_warnings", "failed"] },
+    "merged_batch_ids": { "type": "array", "items": { "type": "string" } },
+    "skipped_batch_ids": { "type": "array" },
+    "module_conflicts": { "type": "array" },
+    "stale_batch_detections": { "type": "array" },
+    "atlas_ref": { "type": "string" },
+    "metrics": { "type": "object" },
+    "created_at": { "type": "string" }
+  }
+}

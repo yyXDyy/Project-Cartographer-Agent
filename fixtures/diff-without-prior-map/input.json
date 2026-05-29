@@ -1,0 +1,34 @@
+{
+  "artifact_type": "project-cartographer-input",
+  "schema_version": "project-cartographer-v1",
+  "run_id": "fixture-diff-without-prior-map",
+  "mode": "project_bootstrap",
+  "target": {
+    "target_type": "local_repo",
+    "path": "fixtures/sample-repo",
+    "github_url": null,
+    "ref": null
+  },
+  "scope": {
+    "scope_mode": "diff_scope",
+    "scope_paths": [],
+    "base_ref": "main",
+    "head_ref": "HEAD",
+    "prior_project_map_run": null
+  },
+  "index": {
+    "requested_depth": "standard",
+    "allow_deep_index": true,
+    "max_candidate_source_files": 10000,
+    "max_wall_clock_minutes": 60
+  },
+  "consumer_agents": ["integration-inspector"],
+  "human_gate": {
+    "timeout_minutes": 60,
+    "default_on_timeout": "inventory_only"
+  },
+  "output": {
+    "run_dir": "runs/diff-without-prior-map",
+    "final_answer_from_manifest_only": true
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Command Summary",
+  "type": "object",
+  "required": ["artifact_type", "schema_version", "run_id", "commands"],
+  "properties": {
+    "artifact_type": { "const": "project-cartographer-command-summary" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string" },
+    "commands": { "type": "array", "items": { "type": "object", "required": ["command_id", "logical_step", "cwd", "command", "exit_code", "started_at", "completed_at", "output_summary", "artifact_refs"] } }
+  }
+}

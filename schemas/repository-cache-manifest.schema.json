@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Repository Cache Manifest",
+  "type": "object",
+  "required": ["artifact_type", "schema_version", "run_id", "created_at", "target_type", "remote_url", "requested_ref", "resolved_commit", "checkout_path", "cache_key", "cache_backend", "cache_status", "invalidation_reason", "scope_hash", "read_only", "mutation_audit_ref", "failure_codes"],
+  "properties": {
+    "artifact_type": { "const": "repository-cache-manifest" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string" },
+    "created_at": { "type": "string" },
+    "target_type": { "enum": ["github_repo"] },
+    "remote_url": { "type": "string" },
+    "requested_ref": { "type": "string" },
+    "resolved_commit": { "type": "string" },
+    "checkout_path": { "type": "string" },
+    "cache_key": { "type": "string" },
+    "cache_backend": { "enum": ["run_local_checkout"] },
+    "cache_status": { "enum": ["hit", "rebuilt", "miss", "bypassed"] },
+    "invalidation_reason": { "type": "string" },
+    "scope_hash": { "type": "string" },
+    "read_only": { "type": "boolean" },
+    "mutation_audit_ref": { "type": "string" },
+    "failure_codes": { "type": "array" }
+  }
+}

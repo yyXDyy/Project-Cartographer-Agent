@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Search Trace",
+  "type": "object",
+  "required": ["artifact_type", "schema_version", "run_id", "searches"],
+  "properties": {
+    "artifact_type": { "const": "project-cartographer-search-trace" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string" },
+    "searches": { "type": "array", "items": { "type": "object", "required": ["search_id", "command_ref", "pattern", "scope_paths", "result_count", "selected_source_refs", "unread_hit_count", "selection_reason"] } }
+  }
+}

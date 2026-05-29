@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project Cartographer Policy",
+  "type": "object",
+  "required": [
+    "artifact_type",
+    "schema_version",
+    "created_at",
+    "policy_id",
+    "excluded_path_parts",
+    "excluded_file_extensions",
+    "completeness_thresholds",
+    "large_project_thresholds",
+    "forbidden_final_answer_phrases"
+  ],
+  "properties": {
+    "artifact_type": { "const": "project-cartographer-policy" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "created_at": { "type": "string", "minLength": 1 },
+    "policy_id": { "type": "string", "minLength": 1 },
+    "excluded_path_parts": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "excluded_file_extensions": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "completeness_thresholds": {
+      "type": "object",
+      "required": [
+        "repository_index_coverage_rate",
+        "unknown_region_rate_max",
+        "module_map_coverage_rate",
+        "entrypoint_detection_rate",
+        "external_dependency_detection_rate",
+        "contract_source_detection_rate",
+        "data_object_detection_rate",
+        "test_asset_index_present",
+        "consumer_view_generation_rate",
+        "consumer_view_ref_resolution_rate",
+        "unknown_region_consumer_impact_coverage_rate"
+      ]
+    },
+    "large_project_thresholds": {
+      "type": "object",
+      "required": [
+        "candidate_source_files",
+        "service_app_module_candidates",
+        "detected_languages",
+        "generated_dependency_exclusion_candidates"
+      ]
+    },
+    "forbidden_final_answer_phrases": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+  }
+}

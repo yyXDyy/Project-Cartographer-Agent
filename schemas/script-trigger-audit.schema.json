@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project Cartographer Script Trigger Audit",
+  "type": "object",
+  "required": ["artifact_type", "schema_version", "run_id", "required_triggers", "metrics"],
+  "properties": {
+    "artifact_type": { "const": "script-trigger-audit" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "required_triggers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["trigger_id", "skill", "stage", "required", "executed", "command_refs", "artifact_refs", "blocking_failure_code"],
+        "properties": {
+          "trigger_id": { "type": "string", "minLength": 1 },
+          "skill": { "type": "string", "minLength": 1 },
+          "stage": {
+            "enum": [
+              "scope_admission",
+              "repository_indexing",
+              "skeleton_build",
+              "unknown_gate",
+              "consumer_view_generation",
+              "final_answer_manifest"
+            ]
+          },
+          "required": { "type": "boolean" },
+          "executed": { "type": "boolean" },
+          "command_refs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "artifact_refs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "blocking_failure_code": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": ["required_trigger_coverage", "trigger_command_ref_resolution_rate"],
+      "properties": {
+        "required_trigger_coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "trigger_command_ref_resolution_rate": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}

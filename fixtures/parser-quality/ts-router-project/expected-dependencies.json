@@ -1,0 +1,88 @@
+{
+  "dependencies": [
+    {
+      "id": "ts:dep:express",
+      "from_path": "package.json",
+      "external_package": "express",
+      "dependency_kind": "manifest_dependency"
+    },
+    {
+      "id": "ts:dep:zod",
+      "from_path": "package.json",
+      "external_package": "zod",
+      "dependency_kind": "manifest_dependency"
+    },
+    {
+      "id": "ts:dep:http-client",
+      "from_path": "package.json",
+      "external_package": "@acme/http-client",
+      "dependency_kind": "manifest_dependency"
+    },
+    {
+      "id": "ts:dep:typescript",
+      "from_path": "package.json",
+      "external_package": "typescript",
+      "dependency_kind": "manifest_dependency"
+    },
+    {
+      "id": "ts:dep:barrel-user-contract",
+      "from_path": "src/lib/barrel.ts",
+      "to_path": "src/schemas/user-contract.ts",
+      "dependency_kind": "barrel_export"
+    },
+    {
+      "id": "ts:dep:alias-schema",
+      "from_path": "src/lib/http-client.ts",
+      "to_path": "src/schemas/user-contract.ts",
+      "dependency_kind": "aliased_import"
+    },
+    {
+      "id": "ts:dep:alias-workspace",
+      "from_path": "src/lib/http-client.ts",
+      "to_path": "src/models/workspace-dto.ts",
+      "dependency_kind": "aliased_import"
+    },
+    {
+      "id": "ts:dep:barrel-workspace",
+      "from_path": "src/lib/barrel.ts",
+      "to_path": "src/models/workspace-dto.ts",
+      "dependency_kind": "barrel_export"
+    },
+    {
+      "id": "ts:dep:order-route-schema",
+      "from_path": "app/api/orders/route.ts",
+      "to_path": "src/schemas/order-contract.ts",
+      "dependency_kind": "relative_import"
+    },
+    {
+      "id": "ts:dep:users-api-schema",
+      "from_path": "pages/api/users.ts",
+      "to_path": "src/schemas/user-contract.ts",
+      "dependency_kind": "relative_import"
+    },
+    {
+      "id": "ts:dep:billing-route-model",
+      "from_path": "src/routes/billing.ts",
+      "to_path": "src/models/billing-invoice.ts",
+      "dependency_kind": "relative_import"
+    },
+    {
+      "id": "ts:dep:workspace-route-model",
+      "from_path": "src/routes/workspaces.ts",
+      "to_path": "src/models/workspace-dto.ts",
+      "dependency_kind": "relative_import"
+    },
+    {
+      "id": "ts:dep:reports-api-schema",
+      "from_path": "pages/api/reports.ts",
+      "to_path": "src/schemas/report-contract.ts",
+      "dependency_kind": "relative_import"
+    },
+    {
+      "id": "ts:dep:reports-app-schema",
+      "from_path": "app/api/reports/route.ts",
+      "to_path": "src/schemas/report-contract.ts",
+      "dependency_kind": "relative_import"
+    }
+  ]
+}

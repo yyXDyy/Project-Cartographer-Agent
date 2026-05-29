@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Deterministic Audit Report",
+  "type": "object",
+  "required": ["artifact_type", "schema_version", "run_id", "audited_run_dir", "status", "failures"],
+  "properties": {
+    "artifact_type": { "const": "deterministic-audit-report" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string" },
+    "audited_run_dir": { "type": "string" },
+    "status": { "enum": ["passed", "failed"] },
+    "failures": { "type": "array" }
+  }
+}

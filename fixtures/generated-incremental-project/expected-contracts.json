@@ -1,0 +1,9 @@
+{
+  "contracts": [
+    {
+      "id": "expected:user-request-contract",
+      "path": "app/types.ts",
+      "symbol_name": "UserRequest"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Module Batch Plan",
+  "type": "object",
+  "required": ["artifact_type", "schema_version", "run_id", "scope_mode", "project_size_classification", "batch_policy", "selected_batches"],
+  "properties": {
+    "artifact_type": { "const": "project-cartographer-module-batch-plan" },
+    "schema_version": { "type": "string" },
+    "run_id": { "type": "string" },
+    "target_project": { "type": ["string", "null"] },
+    "scope_mode": { "type": "string" },
+    "project_size_classification": { "type": "object" },
+    "batch_policy": { "type": "object" },
+    "selected_batches": { "type": "array", "minItems": 1 },
+    "next_batches": { "type": "array" },
+    "metrics": { "type": "object" },
+    "created_at": { "type": "string" }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Module Candidate Index",
+  "type": "object",
+  "required": ["artifact_type", "schema_version", "run_id", "candidates"],
+  "properties": {
+    "artifact_type": { "const": "project-cartographer-module-candidate-index" },
+    "schema_version": { "type": "string" },
+    "run_id": { "type": "string" },
+    "scope_mode": { "type": "string" },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["candidate_id", "module_id", "path", "score", "rank_reasons", "expected_metric_impacts"],
+        "properties": {
+          "candidate_id": { "type": "string" },
+          "module_id": { "type": "string" },
+          "path": { "type": "string" },
+          "module_type": { "type": "string" },
+          "score": { "type": "number" },
+          "rank_reasons": { "type": "array", "items": { "type": "string" } },
+          "expected_metric_impacts": { "type": "array", "items": { "type": "string" } },
+          "confidence": { "type": "number" }
+        }
+      }
+    },
+    "metrics": { "type": "object" },
+    "created_at": { "type": "string" }
+  }
+}

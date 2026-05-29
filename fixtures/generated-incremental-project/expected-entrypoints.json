@@ -1,0 +1,10 @@
+{
+  "entrypoints": [
+    {
+      "id": "expected:post-users",
+      "path": "app/server.ts",
+      "method": "POST",
+      "route": "/api/users"
+    }
+  ]
+}

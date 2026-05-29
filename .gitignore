@@ -1,0 +1,8 @@
+runs/*
+!runs/.gitkeep
+fixtures/generated-git-repo/
+*.log
+.DS_Store
+node_modules/
+
+fixtures/generated-large-project/

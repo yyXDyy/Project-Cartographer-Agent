@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project Cartographer Parser Quality Report",
+  "type": "object",
+  "required": ["artifact_type", "schema_version", "run_id", "created_at", "language_reports", "parser_failures", "fixture_reports", "metrics"],
+  "properties": {
+    "artifact_type": { "const": "parser-quality-report" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "minLength": 1 },
+    "language_reports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["language", "strategy", "parsed_files", "failed_files", "unknown_files", "elapsed_ms", "metrics"],
+        "properties": {
+          "language": { "type": "string", "minLength": 1 },
+          "strategy": { "type": "string", "minLength": 1 },
+          "tsconfig_detected": { "type": "boolean" },
+          "parsed_files": { "type": "number", "minimum": 0 },
+          "failed_files": { "type": "number", "minimum": 0 },
+          "unknown_files": { "type": "number", "minimum": 0 },
+          "elapsed_ms": { "type": "number", "minimum": 0 },
+          "metrics": {
+            "type": "object",
+            "required": ["source_ref_resolution_rate", "hidden_parser_failure_count"],
+            "properties": {
+              "entrypoint_precision": { "type": "number", "minimum": 0, "maximum": 1 },
+              "entrypoint_recall": { "type": "number", "minimum": 0, "maximum": 1 },
+              "source_ref_resolution_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+              "hidden_parser_failure_count": { "type": "number", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "parser_failures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "language", "reason", "unknown_ref"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "language": { "type": "string", "minLength": 1 },
+          "reason": { "enum": ["parser_unsupported", "parser_failed", "file_too_large"] },
+          "unknown_ref": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "fixture_reports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["fixture_id", "artifact", "language", "true_positives", "false_positives", "false_negatives", "precision", "recall"],
+        "properties": {
+          "fixture_id": { "type": "string", "minLength": 1 },
+          "artifact": { "enum": ["entrypoints", "contracts", "data_objects", "dependencies"] },
+          "language": { "type": "string", "minLength": 1 },
+          "true_positives": { "type": "array" },
+          "false_positives": { "type": "array" },
+          "false_negatives": { "type": "array" },
+          "precision": { "type": "number", "minimum": 0, "maximum": 1 },
+          "recall": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": ["hidden_parser_failure_count", "parser_elapsed_recorded"],
+      "properties": {
+        "hidden_parser_failure_count": { "type": "number", "minimum": 0 },
+        "parser_elapsed_recorded": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}

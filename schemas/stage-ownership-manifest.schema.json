@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project Cartographer Stage Ownership Manifest",
+  "type": "object",
+  "required": [
+    "artifact_type",
+    "schema_version",
+    "run_id",
+    "created_at",
+    "stage_owners",
+    "required_stage_coverage",
+    "artifact_owner_coverage",
+    "metric_owner_coverage",
+    "metrics"
+  ],
+  "properties": {
+    "artifact_type": { "const": "project-cartographer-stage-ownership-manifest" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "minLength": 1 },
+    "stage_owners": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "skill",
+          "stage",
+          "owner_script",
+          "migration_status",
+          "called_by",
+          "required",
+          "input_artifact_refs",
+          "output_artifact_refs",
+          "schema_refs",
+          "metric_refs",
+          "command_refs"
+        ],
+        "properties": {
+          "skill": { "type": "string", "minLength": 1 },
+          "stage": { "type": "string", "minLength": 1 },
+          "owner_script": { "type": "string", "minLength": 1 },
+          "migration_status": { "enum": ["centralized", "stage_module", "exempt"] },
+          "called_by": { "type": "string", "minLength": 1 },
+          "required": { "type": "boolean" },
+          "input_artifact_refs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "output_artifact_refs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "schema_refs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "metric_refs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "command_refs": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    },
+    "required_stage_coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+    "artifact_owner_coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+    "metric_owner_coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "stage_skill_mapping_coverage",
+        "stage_artifact_owner_coverage",
+        "stage_metric_owner_coverage"
+      ],
+      "properties": {
+        "stage_skill_mapping_coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "stage_artifact_owner_coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "stage_metric_owner_coverage": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}

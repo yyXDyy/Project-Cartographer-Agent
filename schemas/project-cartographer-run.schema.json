@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project Cartographer Run",
+  "type": "object",
+  "required": ["artifact_type", "schema_version", "run_id", "status", "target", "mode", "index_depth", "consumer_agents", "created_at"],
+  "properties": {
+    "artifact_type": { "const": "project-cartographer-run" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["completed"] },
+    "target": { "type": "object" },
+    "mode": { "type": "string" },
+    "index_depth": { "enum": ["standard", "deep"] },
+    "consumer_agents": { "type": "array", "items": { "type": "string" } },
+    "created_at": { "type": "string", "minLength": 1 }
+  }
+}

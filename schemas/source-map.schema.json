@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Source Map",
+  "type": "object",
+  "required": ["artifact_type", "schema_version", "run_id", "source_refs"],
+  "properties": {
+    "artifact_type": { "const": "project-cartographer-source-map" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string" },
+    "source_refs": { "type": "array", "items": { "type": "object", "required": ["source_ref_id", "path", "line_start", "line_end", "evidence_type", "command_ref", "artifact_refs"] } }
+  }
+}

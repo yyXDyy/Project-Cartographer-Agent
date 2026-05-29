@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project Cartographer v1 Validation Closure Report",
+  "type": "object",
+  "required": [
+    "artifact_type",
+    "schema_version",
+    "run_id",
+    "created_at",
+    "failure_code_coverage",
+    "schema_coverage",
+    "artifact_rollout",
+    "fixture_coverage",
+    "sample_size_coverage",
+    "skill_doc_coverage",
+    "package_command_coverage",
+    "artifact_index_coverage",
+    "execution_ledger_coverage",
+    "open_exceptions",
+    "metrics"
+  ],
+  "properties": {
+    "artifact_type": { "const": "v1-validation-closure-report" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "minLength": 1 },
+    "failure_code_coverage": { "$ref": "#/$defs/coverageBlock" },
+    "schema_coverage": { "$ref": "#/$defs/coverageBlock" },
+    "artifact_rollout": {
+      "type": "object",
+      "required": ["v1_required_artifacts", "standard_run_coverage", "fixture_opt_in_exceptions"],
+      "properties": {
+        "v1_required_artifacts": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "standard_run_coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "fixture_opt_in_exceptions": { "type": "array", "items": { "type": "string" } },
+        "standard_runs_checked": { "type": "array", "items": { "type": "string" } },
+        "missing_by_run": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "fixture_coverage": { "$ref": "#/$defs/coverageBlock" },
+    "sample_size_coverage": {
+      "type": "object",
+      "required": ["minimum_fixture_sample_size_coverage", "open_seed_exceptions", "requirements"],
+      "properties": {
+        "minimum_fixture_sample_size_coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "open_seed_exceptions": { "type": "array", "items": { "type": "string" } },
+        "requirements": { "type": "array", "items": { "$ref": "#/$defs/requirementResult" } }
+      }
+    },
+    "skill_doc_coverage": { "$ref": "#/$defs/coverageBlock" },
+    "package_command_coverage": { "$ref": "#/$defs/coverageBlock" },
+    "artifact_index_coverage": { "$ref": "#/$defs/coverageBlock" },
+    "execution_ledger_coverage": { "$ref": "#/$defs/coverageBlock" },
+    "open_exceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["exception_id", "owner_pr", "metric", "source_refs", "current", "target", "required_close_pr", "close_condition"],
+        "properties": {
+          "exception_id": { "type": "string", "minLength": 1 },
+          "owner_pr": { "type": "string", "minLength": 1 },
+          "metric": { "type": "string", "minLength": 1 },
+          "source_refs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "current": {},
+          "target": {},
+          "required_close_pr": { "type": "string", "minLength": 1 },
+          "close_condition": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "skill_required_stage_doc_coverage",
+        "referenced_failure_code_registry_coverage",
+        "blocking_failure_code_negative_fixture_coverage",
+        "schema_positive_fixture_coverage",
+        "v1_required_artifact_standard_run_coverage",
+        "minimum_fixture_sample_size_coverage",
+        "closure_report_metric_source_coverage",
+        "execution_ledger_entry_coverage",
+        "execution_ledger_verified_coverage",
+        "open_exception_count"
+      ],
+      "properties": {
+        "skill_required_stage_doc_coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "referenced_failure_code_registry_coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "blocking_failure_code_negative_fixture_coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "schema_positive_fixture_coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "v1_required_artifact_standard_run_coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "minimum_fixture_sample_size_coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "closure_report_metric_source_coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "execution_ledger_entry_coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "execution_ledger_verified_coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "open_exception_count": { "type": "number", "minimum": 0 }
+      }
+    }
+  },
+  "$defs": {
+    "coverageBlock": {
+      "type": "object",
+      "required": ["coverage", "source_refs"],
+      "properties": {
+        "coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "source_refs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "requirements": { "type": "array", "items": { "$ref": "#/$defs/requirementResult" } },
+        "details": {}
+      }
+    },
+    "requirementResult": {
+      "type": "object",
+      "required": ["id", "current", "target", "passed", "source_refs"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "current": {},
+        "target": {},
+        "passed": { "type": "boolean" },
+        "source_refs": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "entrypoints": [
+    {
+      "id": "sealos:desktop:auth-info",
+      "path": "frontend/desktop/src/pages/api/auth/info.ts",
+      "exported_symbol": "infoHandler",
+      "fixture_role": "api_route"
+    },
+    {
+      "id": "sealos:desktop:workspace-dynamic",
+      "path": "frontend/desktop/src/pages/api/workspace/[workspaceId].ts",
+      "exported_symbol": "workspaceHandler",
+      "fixture_role": "api_route"
+    },
+    {
+      "id": "sealos:desktop:platform-get",
+      "path": "frontend/desktop/src/app/api/platform/route.ts",
+      "method": "GET",
+      "route": "/api/platform",
+      "fixture_role": "api_route"
+    },
+    {
+      "id": "sealos:desktop:platform-post",
+      "path": "frontend/desktop/src/app/api/platform/route.ts",
+      "method": "POST",
+      "route": "/api/platform",
+      "fixture_role": "api_route"
+    },
+    {
+      "id": "sealos:desktop:dashboard-page",
+      "path": "frontend/desktop/src/app/dashboard/page.tsx",
+      "exported_symbol": "DashboardPage",
+      "fixture_role": "ui_route"
+    },
+    {
+      "id": "sealos:heartbeat:main",
+      "path": "controllers/job/heartbeat/cmd/main.go",
+      "command_name": "cmd/main.go",
+      "fixture_role": "cli"
+    }
+  ],
+  "false_positive_traps": [
+    {
+      "id": "sealos:trap:helm-yaml",
+      "path": "controllers/job/heartbeat/deploy/charts/heartbeat/templates/cronjob.yaml",
+      "trap_role": "false_positive_yaml_entrypoint"
+    },
+    {
+      "id": "sealos:trap:desktop-deploy-readme",
+      "path": "frontend/desktop/deploy/README.md",
+      "trap_role": "false_positive_docs_entrypoint"
+    },
+    {
+      "id": "sealos:trap:desktop-locales",
+      "path": "frontend/desktop/public/locales/en/common.json",
+      "trap_role": "false_positive_locale_entrypoint"
+    },
+    {
+      "id": "sealos:trap:shared-package",
+      "path": "frontend/packages/shared/src/index.ts",
+      "trap_role": "shared_package_no_entrypoint_required"
+    }
+  ]
+}

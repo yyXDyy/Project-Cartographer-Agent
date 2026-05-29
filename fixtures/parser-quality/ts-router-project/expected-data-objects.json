@@ -1,0 +1,70 @@
+{
+  "data_objects": [
+    {
+      "id": "ts:data:workspace-dto",
+      "path": "src/models/workspace-dto.ts",
+      "symbol_name": "WorkspaceDto",
+      "object_type": "api_dto"
+    },
+    {
+      "id": "ts:data:billing-invoice",
+      "path": "src/models/billing-invoice.ts",
+      "symbol_name": "BillingInvoice",
+      "object_type": "domain_model"
+    },
+    {
+      "id": "ts:data:audit-event",
+      "path": "src/models/audit-event.ts",
+      "symbol_name": "AuditEventPayload",
+      "object_type": "event_payload"
+    },
+    {
+      "id": "ts:data:user-create-request",
+      "path": "src/schemas/user-contract.ts",
+      "symbol_name": "UserCreateRequest",
+      "object_type": "api_dto"
+    },
+    {
+      "id": "ts:data:user-create-response",
+      "path": "src/schemas/user-contract.ts",
+      "symbol_name": "UserCreateResponse",
+      "object_type": "api_dto"
+    },
+    {
+      "id": "ts:data:order-create-request",
+      "path": "src/schemas/order-contract.ts",
+      "symbol_name": "OrderCreateRequest",
+      "object_type": "api_dto"
+    },
+    {
+      "id": "ts:data:order-create-response",
+      "path": "src/schemas/order-contract.ts",
+      "symbol_name": "OrderCreateResponse",
+      "object_type": "api_dto"
+    },
+    {
+      "id": "ts:data:report-dto",
+      "path": "src/models/report-dto.ts",
+      "symbol_name": "ReportDto",
+      "object_type": "api_dto"
+    },
+    {
+      "id": "ts:data:report-create-request",
+      "path": "src/schemas/report-contract.ts",
+      "symbol_name": "ReportCreateRequest",
+      "object_type": "api_dto"
+    },
+    {
+      "id": "ts:data:report-create-response",
+      "path": "src/schemas/report-contract.ts",
+      "symbol_name": "ReportCreateResponse",
+      "object_type": "api_dto"
+    },
+    {
+      "id": "ts:data:report-status-response",
+      "path": "src/schemas/report-contract.ts",
+      "symbol_name": "ReportStatusResponse",
+      "object_type": "api_dto"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "entrypoints": [
+    {
+      "id": "ts:api:users",
+      "path": "pages/api/users.ts",
+      "exported_symbol": "usersApiHandler",
+      "fixture_role": "api_route"
+    },
+    {
+      "id": "ts:api:billing",
+      "path": "pages/api/billing.ts",
+      "exported_symbol": "billingApiHandler",
+      "fixture_role": "api_route"
+    },
+    {
+      "id": "ts:api:reports",
+      "path": "pages/api/reports.ts",
+      "exported_symbol": "reportsApiHandler",
+      "fixture_role": "api_route"
+    },
+    {
+      "id": "ts:api:workspace-dynamic",
+      "path": "pages/api/workspaces/[workspaceId].ts",
+      "exported_symbol": "workspaceApiHandler",
+      "fixture_role": "api_route",
+      "trap_role": "false_negative_dynamic_route"
+    },
+    {
+      "id": "ts:app-route:orders-post",
+      "path": "app/api/orders/route.ts",
+      "method": "POST",
+      "route": "/api/orders",
+      "fixture_role": "api_route",
+      "trap_role": "false_negative_app_router_method"
+    },
+    {
+      "id": "ts:app-route:orders-get",
+      "path": "app/api/orders/route.ts",
+      "method": "GET",
+      "route": "/api/orders",
+      "fixture_role": "api_route"
+    },
+    {
+      "id": "ts:app-route:reports-post",
+      "path": "app/api/reports/route.ts",
+      "method": "POST",
+      "route": "/api/reports",
+      "fixture_role": "api_route"
+    },
+    {
+      "id": "ts:app-route:reports-delete",
+      "path": "app/api/reports/route.ts",
+      "method": "DELETE",
+      "route": "/api/reports",
+      "fixture_role": "api_route"
+    },
+    {
+      "id": "ts:express:billing-create",
+      "path": "src/routes/billing.ts",
+      "method": "POST",
+      "route": "/api/billing/invoices",
+      "fixture_role": "api_route"
+    },
+    {
+      "id": "ts:express:billing-get",
+      "path": "src/routes/billing.ts",
+      "method": "GET",
+      "route": "/api/billing/invoices/:invoiceId",
+      "fixture_role": "api_route"
+    },
+    {
+      "id": "ts:express:workspace-update",
+      "path": "src/routes/workspaces.ts",
+      "method": "PUT",
+      "route": "/api/workspaces/:workspaceId",
+      "fixture_role": "api_route"
+    },
+    {
+      "id": "ts:express:workspace-delete",
+      "path": "src/routes/workspaces.ts",
+      "method": "DELETE",
+      "route": "/api/workspaces/:workspaceId",
+      "fixture_role": "api_route"
+    },
+    {
+      "id": "ts:handler:health",
+      "path": "src/routes/internal-health.ts",
+      "exported_symbol": "healthCheckHandler",
+      "fixture_role": "api_handler"
+    },
+    {
+      "id": "ts:page:dashboard",
+      "path": "app/dashboard/page.tsx",
+      "exported_symbol": "DashboardPage",
+      "fixture_role": "ui_route"
+    },
+    {
+      "id": "ts:page:settings",
+      "path": "src/pages/settings.page.tsx",
+      "exported_symbol": "SettingsPage",
+      "fixture_role": "ui_route"
+    },
+    {
+      "id": "ts:page:profile",
+      "path": "src/pages/profile.page.tsx",
+      "exported_symbol": "ProfilePage",
+      "fixture_role": "ui_route"
+    },
+    {
+      "id": "ts:router:admin-users",
+      "path": "src/router/adminRoutes.tsx",
+      "method": "PAGE",
+      "route": "/admin/users",
+      "fixture_role": "ui_route"
+    },
+    {
+      "id": "ts:router:admin-audit",
+      "path": "src/router/adminRoutes.tsx",
+      "method": "PAGE",
+      "route": "/admin/audit",
+      "fixture_role": "ui_route"
+    },
+    {
+      "id": "ts:router:support-tickets",
+      "path": "src/router/supportRoutes.tsx",
+      "method": "PAGE",
+      "route": "/support/tickets",
+      "fixture_role": "ui_route"
+    },
+    {
+      "id": "ts:router:support-audit",
+      "path": "src/router/supportRoutes.tsx",
+      "method": "PAGE",
+      "route": "/support/audit",
+      "fixture_role": "ui_route"
+    }
+  ],
+  "false_positive_traps": [
+    {
+      "id": "ts:trap:string-route-literal",
+      "path": "src/lib/not-a-route.ts",
+      "trap_role": "false_positive_string_route_literal"
+    },
+    {
+      "id": "ts:trap:mock-handler",
+      "path": "src/__tests__/mock-handler.test.ts",
+      "trap_role": "false_positive_test_mock_handler"
+    }
+  ],
+  "false_negative_traps": [
+    {
+      "id": "ts:app-route:orders-post",
+      "path": "app/api/orders/route.ts",
+      "trap_role": "false_negative_app_router_method"
+    },
+    {
+      "id": "ts:api:workspace-dynamic",
+      "path": "pages/api/workspaces/[workspaceId].ts",
+      "trap_role": "false_negative_dynamic_route"
+    }
+  ]
+}

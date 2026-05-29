@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Repository Index",
+  "type": "object",
+  "required": ["artifact_type", "schema_version", "run_id", "indexed_roots", "excluded_roots", "unknown_regions", "file_count_by_extension", "workspace_indicators", "index_completeness"],
+  "properties": {
+    "artifact_type": { "const": "repository-index" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string" },
+    "indexed_roots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["root_id", "path", "file_count", "source_file_count", "scan_status", "source_refs"],
+        "properties": {
+          "root_id": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "minLength": 1 },
+          "file_count": { "type": "integer", "minimum": 0 },
+          "source_file_count": { "type": "integer", "minimum": 0 },
+          "scan_status": { "enum": ["indexed", "partial", "skipped"] },
+          "source_refs": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "excluded_roots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "reason", "matched_rule"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "reason": { "enum": ["dependency", "generated", "vendor", "binary", "build_output"] },
+          "matched_rule": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "unknown_regions": { "type": "array", "items": { "type": "string" } },
+    "file_count_by_extension": { "type": "object" },
+    "workspace_indicators": { "type": "array", "items": { "type": "string" } },
+    "index_completeness": {
+      "type": "object",
+      "required": ["indexed_file_count", "total_candidate_file_count", "repository_index_coverage_rate", "unknown_region_rate", "complete_for_dispatch"],
+      "properties": {
+        "indexed_file_count": { "type": "integer", "minimum": 0 },
+        "total_candidate_file_count": { "type": "integer", "minimum": 0 },
+        "repository_index_coverage_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "unknown_region_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "complete_for_dispatch": { "type": "boolean" }
+      }
+    }
+  }
+}

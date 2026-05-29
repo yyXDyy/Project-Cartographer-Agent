@@ -1,0 +1,11 @@
+{
+  "artifact_type": "project-cartographer-refill-request",
+  "schema_version": "project-cartographer-v1",
+  "run_id": "fixture-refill",
+  "request_id": "refill-001",
+  "requested_by": "integration-inspector",
+  "reason": "missing contract source for selected graybox edge",
+  "scope_paths": ["app"],
+  "required_outputs": ["contract-source-index", "graybox-context-view"],
+  "blocking": true
+}

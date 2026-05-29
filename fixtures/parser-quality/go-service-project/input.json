@@ -1,0 +1,36 @@
+{
+  "artifact_type": "project-cartographer-input",
+  "schema_version": "project-cartographer-v1",
+  "run_id": "fixture-go-service-project",
+  "mode": "project_bootstrap",
+  "target": {
+    "target_type": "local_repo",
+    "path": "fixtures/parser-quality/go-service-project",
+    "github_url": null,
+    "ref": null
+  },
+  "scope": {
+    "scope_mode": "project_scope",
+    "scope_paths": [],
+    "base_ref": null,
+    "head_ref": null,
+    "prior_project_map_run": null
+  },
+  "index": {
+    "requested_depth": "standard",
+    "allow_deep_index": false,
+    "max_candidate_source_files": 1000,
+    "max_wall_clock_minutes": 10
+  },
+  "consumer_agents": ["code-surgeon", "integration-inspector"],
+  "human_gate": {
+    "required_on_deep_index": true,
+    "required_on_scope_narrowing": true,
+    "timeout_minutes": 30,
+    "default_on_timeout": "inventory_only"
+  },
+  "output": {
+    "run_dir": "runs/go-service-project",
+    "final_answer_from_manifest_only": true
+  }
+}

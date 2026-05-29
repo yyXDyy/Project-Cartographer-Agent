@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project Cartographer Handoff Packet",
+  "type": "object",
+  "required": [
+    "artifact_type",
+    "schema_version",
+    "run_id",
+    "map_build_status",
+    "common_handoff_interface",
+    "whole_project_handoff_reference",
+    "atlas_summary",
+    "module_state_summary",
+    "agent_views",
+    "context_admission",
+    "dispatch_policy",
+    "policy_gate",
+    "claim_boundary"
+  ],
+  "properties": {
+    "artifact_type": { "const": "project-cartographer-handoff-packet" },
+    "schema_version": { "type": "string" },
+    "run_id": { "type": "string" },
+    "target_project": { "type": ["string", "null"] },
+    "resolved_commit": { "type": "string" },
+    "map_build_status": {
+      "enum": ["common_handoff_interface_ready", "inventory_scaffold_ready", "blocked"]
+    },
+    "compact_answer_verdict": {
+      "type": "object",
+      "required": [
+        "handoff_status",
+        "handoff_packet_ref",
+        "automated_dispatch",
+        "context_admission_required",
+        "whole_project_deep_ready",
+        "blocked_dispatch_modes",
+        "summary_sentence"
+      ],
+      "properties": {
+        "handoff_status": { "enum": ["common_handoff_interface_ready", "inventory_scaffold_ready", "blocked"] },
+        "handoff_packet_ref": { "type": "string" },
+        "automated_dispatch": { "type": "string" },
+        "context_admission_required": { "const": true },
+        "whole_project_deep_ready": { "type": "boolean" },
+        "blocked_dispatch_modes": { "type": "array" },
+        "global_full_depth_dispatch": { "enum": ["allowed", "blocked"] },
+        "fault_injection_dispatch": { "enum": ["allowed", "blocked"] },
+        "summary_sentence": { "type": "string" }
+      }
+    },
+    "common_handoff_interface": {
+      "type": "object",
+      "required": [
+        "status",
+        "ready_for",
+        "whole_project_reference",
+        "whole_project_deep_ready",
+        "context_admission_required",
+        "primary_artifact_refs",
+        "blocked_modes"
+      ],
+      "properties": {
+        "status": { "enum": ["ready", "not_ready"] },
+        "ready_for": { "type": "array" },
+        "whole_project_reference": { "enum": ["available", "scope_limited", "blocked"] },
+        "whole_project_deep_ready": { "type": "boolean" },
+        "context_admission_required": { "const": true },
+        "primary_artifact_refs": {
+          "type": "object",
+          "required": ["module_map", "repository_index"],
+          "properties": {
+            "project_atlas": { "type": "string" },
+            "module_map": { "type": "string" },
+            "repository_index": { "type": "string" },
+            "whitebox_view": { "type": "string" },
+            "graybox_view": { "type": "string" },
+            "blackbox_view": { "type": "string" }
+          }
+        },
+        "blocked_modes": { "type": "array" },
+        "next_agent_actions_ref": { "type": "string" },
+        "limitations": { "type": "array" }
+      }
+    },
+    "whole_project_handoff_reference": {
+      "type": "object",
+      "required": ["status", "meaning", "basis", "limitations", "does_not_mean", "artifact_refs"],
+      "properties": {
+        "status": { "enum": ["available", "scope_limited", "blocked"] },
+        "meaning": { "type": "string" },
+        "basis": { "type": "array" },
+        "limitations": { "type": "array" },
+        "does_not_mean": { "type": "array" },
+        "artifact_refs": { "type": "array" }
+      }
+    },
+    "atlas_summary": { "type": "object" },
+    "module_state_summary": { "type": "object" },
+    "deep_ready_scopes": { "type": "array" },
+    "aggregate_partial_scopes": { "type": "array" },
+    "inventory_only_scopes": { "type": "array" },
+    "unknown_scopes": { "type": "array" },
+    "blocked_scopes": { "type": "array" },
+    "agent_views": { "type": "object" },
+    "context_admission": {
+      "type": "object",
+      "required": ["required", "required_checks", "allowed_decisions", "can_request_scoped_deepening", "must_verify_refs_before_claims"],
+      "properties": {
+        "required": { "const": true },
+        "reason": { "type": "string" },
+        "required_checks": { "type": "array" },
+        "allowed_decisions": { "type": "array" },
+        "can_request_scoped_deepening": { "type": "boolean" },
+        "must_verify_refs_before_claims": { "type": "boolean" }
+      }
+    },
+    "dispatch_policy": {
+      "type": "object",
+      "required": ["automated_dispatch", "modes", "agent_scope_matrix"],
+      "properties": {
+        "automated_dispatch": { "type": "object" },
+        "modes": { "type": "object" },
+        "agent_scope_matrix": { "type": "array" },
+        "module_readiness_ref": { "type": ["string", "null"] }
+      }
+    },
+    "policy_gate": {
+      "type": "object",
+      "required": ["level", "map_continuation", "scoped_readonly_dispatch", "global_full_depth_dispatch", "write_or_fault_injection"],
+      "properties": {
+        "level": { "enum": ["audit_only", "soft_limit", "hard_stop"] },
+        "map_continuation": { "enum": ["allowed", "blocked", "unknown"] },
+        "scoped_readonly_dispatch": { "enum": ["allowed", "blocked"] },
+        "global_full_depth_dispatch": { "enum": ["allowed", "blocked"] },
+        "write_or_fault_injection": { "const": "blocked" },
+        "reason_codes": { "type": "array" },
+        "hard_stop_gap_kinds": { "type": "array" },
+        "audit_gap_kinds": { "type": "array" },
+        "artifact_refs": { "type": "array" }
+      }
+    },
+    "next_agent_actions": { "type": "object" },
+    "agent_handoff_routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "consumer_agent",
+          "next_action",
+          "primary_input_ref",
+          "context_view_ref",
+          "admission_required",
+          "allowed_modes",
+          "blocked_modes",
+          "handoff_prompt_seed"
+        ],
+        "properties": {
+          "consumer_agent": { "type": "string" },
+          "next_action": { "type": "string" },
+          "primary_input_ref": { "type": "string" },
+          "context_view_ref": { "type": "string" },
+          "admission_required": { "const": true },
+          "allowed_modes": { "type": "array" },
+          "blocked_modes": { "type": "array" },
+          "handoff_prompt_seed": { "type": "string" }
+        }
+      }
+    },
+    "optional_continuation": {
+      "type": "object",
+      "required": ["optional_continuation", "does_not_block_current_handoff", "next_batch_paths", "why_next"],
+      "properties": {
+        "optional_continuation": { "type": "boolean" },
+        "does_not_block_current_handoff": { "const": true },
+        "next_batch_paths": { "type": "array" },
+        "why_next": { "type": "array" },
+        "artifact_refs": { "type": "array" }
+      }
+    },
+    "unknown_region_refs": { "type": "array" },
+    "claim_boundary": { "type": "object" },
+    "metrics": { "type": "object" },
+    "created_at": { "type": "string" }
+  }
+}

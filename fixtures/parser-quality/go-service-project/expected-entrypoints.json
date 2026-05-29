@@ -1,0 +1,160 @@
+{
+  "entrypoints": [
+    {
+      "id": "go:http:create-user",
+      "path": "internal/http/nethttp.go",
+      "method": "HTTP",
+      "route": "/api/users",
+      "fixture_role": "http_handler"
+    },
+    {
+      "id": "go:http:get-user",
+      "path": "internal/http/nethttp.go",
+      "method": "HTTP",
+      "route": "/api/users/{userID}",
+      "fixture_role": "http_handler"
+    },
+    {
+      "id": "go:http:health",
+      "path": "internal/http/nethttp.go",
+      "method": "HTTP",
+      "route": "/api/health",
+      "fixture_role": "http_handler"
+    },
+    {
+      "id": "go:http:audit",
+      "path": "internal/http/nethttp.go",
+      "method": "HTTP",
+      "route": "/api/audit",
+      "fixture_role": "http_handler"
+    },
+    {
+      "id": "go:http:create-report",
+      "path": "internal/http/report.go",
+      "method": "HTTP",
+      "route": "/api/reports",
+      "fixture_role": "http_handler"
+    },
+    {
+      "id": "go:http:get-report",
+      "path": "internal/http/report.go",
+      "method": "HTTP",
+      "route": "/api/reports/{reportID}",
+      "fixture_role": "http_handler"
+    },
+    {
+      "id": "go:gin:create-invoice",
+      "path": "internal/http/gin.go",
+      "method": "POST",
+      "route": "/api/invoices",
+      "fixture_role": "http_handler"
+    },
+    {
+      "id": "go:gin:get-invoice",
+      "path": "internal/http/gin.go",
+      "method": "GET",
+      "route": "/api/invoices/:invoiceID",
+      "fixture_role": "http_handler"
+    },
+    {
+      "id": "go:chi:update-workspace",
+      "path": "internal/http/chi.go",
+      "method": "PUT",
+      "route": "/api/workspaces/{workspaceID}",
+      "fixture_role": "http_handler",
+      "trap_role": "false_negative_grouped_route"
+    },
+    {
+      "id": "go:chi:delete-workspace",
+      "path": "internal/http/chi.go",
+      "method": "DELETE",
+      "route": "/api/workspaces/{workspaceID}",
+      "fixture_role": "http_handler"
+    },
+    {
+      "id": "go:service:create-user",
+      "path": "internal/service/user_service.go",
+      "exported_symbol": "CreateUser",
+      "fixture_role": "service_method"
+    },
+    {
+      "id": "go:service:get-user",
+      "path": "internal/service/user_service.go",
+      "exported_symbol": "GetUser",
+      "fixture_role": "service_method"
+    },
+    {
+      "id": "go:service:user-create-method",
+      "path": "internal/service/user_service.go",
+      "exported_symbol": "Create",
+      "fixture_role": "service_method",
+      "trap_role": "false_negative_method_expression"
+    },
+    {
+      "id": "go:service:create-invoice",
+      "path": "internal/service/billing_service.go",
+      "exported_symbol": "CreateInvoice",
+      "fixture_role": "service_method"
+    },
+    {
+      "id": "go:service:get-invoice",
+      "path": "internal/service/billing_service.go",
+      "exported_symbol": "GetInvoice",
+      "fixture_role": "service_method"
+    },
+    {
+      "id": "go:service:record-audit",
+      "path": "internal/service/billing_service.go",
+      "exported_symbol": "RecordAudit",
+      "fixture_role": "service_method"
+    },
+    {
+      "id": "go:service:update-workspace",
+      "path": "internal/service/billing_service.go",
+      "exported_symbol": "UpdateWorkspace",
+      "fixture_role": "service_method"
+    },
+    {
+      "id": "go:service:delete-workspace",
+      "path": "internal/service/billing_service.go",
+      "exported_symbol": "DeleteWorkspace",
+      "fixture_role": "service_method"
+    },
+    {
+      "id": "go:service:create-report",
+      "path": "internal/service/report_service.go",
+      "exported_symbol": "CreateReport",
+      "fixture_role": "service_method"
+    },
+    {
+      "id": "go:service:get-report",
+      "path": "internal/service/report_service.go",
+      "exported_symbol": "GetReport",
+      "fixture_role": "service_method"
+    }
+  ],
+  "false_positive_traps": [
+    {
+      "id": "go:trap:route-string",
+      "path": "internal/traps/not_registered.go",
+      "trap_role": "false_positive_route_string"
+    },
+    {
+      "id": "go:trap:test-only-handler",
+      "path": "internal/traps/mock_handler_test.go",
+      "trap_role": "false_positive_test_only_handler"
+    }
+  ],
+  "false_negative_traps": [
+    {
+      "id": "go:chi:update-workspace",
+      "path": "internal/http/chi.go",
+      "trap_role": "false_negative_grouped_route"
+    },
+    {
+      "id": "go:service:user-create-method",
+      "path": "internal/service/user_service.go",
+      "trap_role": "false_negative_method_expression"
+    }
+  ]
+}

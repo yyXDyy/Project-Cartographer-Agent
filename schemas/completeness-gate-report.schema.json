@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Completeness Gate Report",
+  "type": "object",
+  "required": [
+    "artifact_type",
+    "schema_version",
+    "run_id",
+    "status",
+    "metrics",
+    "blocking_gaps",
+    "allowed_consumer_agents",
+    "claim_boundary",
+    "scope_classification",
+    "index_readiness",
+    "large_project_strategy",
+    "downstream_readiness_reasons"
+  ],
+  "properties": {
+    "artifact_type": { "const": "completeness-gate-report" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string" },
+    "status": { "enum": ["complete_enough_for_dispatch", "incomplete_needs_scope_narrowing", "inventory_only", "blocked"] },
+    "metrics": { "type": "object" },
+    "blocking_gaps": { "type": "array" },
+    "allowed_consumer_agents": { "type": "array" },
+    "claim_boundary": { "type": "object" },
+    "scope_classification": { "enum": ["small_project", "medium_project", "large_project"] },
+    "index_readiness": { "enum": ["inventory_ready", "map_ready", "scope_ready", "dispatch_ready", "blocked"] },
+    "large_project_strategy": {
+      "type": ["string", "null"],
+      "enum": ["multi_pass_recommended", "deep_index_recommended", "scope_narrowing_recommended", null]
+    },
+    "downstream_readiness_reasons": { "type": "array" }
+  }
+}

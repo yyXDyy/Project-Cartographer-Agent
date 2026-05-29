@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Context Admission",
+  "type": "object",
+  "required": [
+    "artifact_type",
+    "schema_version",
+    "run_id",
+    "created_at",
+    "consumer_agent",
+    "view_ref",
+    "decision",
+    "required_refs_checked",
+    "resolved_refs",
+    "unresolved_refs",
+    "unknown_region_impacts",
+    "required_refill_requests",
+    "claim_boundary",
+    "failure_codes"
+  ],
+  "properties": {
+    "artifact_type": { "type": "string" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "minLength": 1 },
+    "consumer_agent": { "type": "string", "minLength": 1 },
+    "view_ref": { "type": "string", "minLength": 1 },
+    "decision": {
+      "enum": [
+        "accepted",
+        "accepted_with_unknowns",
+        "deepen_index_for_scope",
+        "return_to_project_cartographer",
+        "blocked"
+      ]
+    },
+    "required_refs_checked": { "type": "array", "items": { "type": "string" } },
+    "resolved_refs": { "type": "array", "items": { "type": "string" } },
+    "unresolved_refs": { "type": "array", "items": { "type": "string" } },
+    "unknown_region_impacts": { "type": "array" },
+    "required_refill_requests": { "type": "array" },
+    "claim_boundary": { "type": "object" },
+    "failure_codes": { "type": "array", "items": { "type": "string" } }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "sample-repo",
+  "scripts": {
+    "test": "node app/user.test.js"
+  },
+  "dependencies": {
+    "express": "latest",
+    "redis": "latest"
+  }
+}

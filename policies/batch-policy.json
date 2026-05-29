@@ -1,0 +1,15 @@
+{
+  "artifact_type": "project-cartographer-batch-policy",
+  "schema_version": "v4",
+  "default_first_batch_size": 3,
+  "min_first_batch_size": 1,
+  "max_first_batch_size": 3,
+  "max_estimated_files_per_first_batch": 2000,
+  "max_estimated_symbols_per_first_batch": 20000,
+  "large_project_thresholds": {
+    "file_count": 5000,
+    "module_candidate_count": 30
+  },
+  "selection_strategy": "risk_connectivity_and_entrypoint_ranked",
+  "user_override_hard_limits": false
+}

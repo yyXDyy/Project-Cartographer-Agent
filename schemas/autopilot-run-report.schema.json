@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project Cartographer Autopilot Run Report",
+  "type": "object",
+  "required": [
+    "artifact_type",
+    "schema_version",
+    "run_id",
+    "root_run_dir",
+    "status",
+    "stop_reason",
+    "policy_ref",
+    "batches",
+    "progress",
+    "next_batch_available",
+    "human_gate_required",
+    "gate_classification",
+    "created_at"
+  ],
+  "properties": {
+    "artifact_type": { "const": "project-cartographer-autopilot-run-report" },
+    "schema_version": { "const": "v4.5" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "root_run_dir": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["completed", "failed"] },
+    "stop_reason": {
+      "enum": [
+        "all_non_excluded_deep_ready",
+        "max_batches_reached",
+        "max_wall_clock_minutes_reached",
+        "human_gate_required",
+        "validation_failed",
+        "merge_failed",
+        "no_next_batch",
+        "no_deep_ready_delta",
+        "policy_budget_exhausted",
+        "adapter_or_input_invalid"
+      ]
+    },
+    "policy_ref": { "type": "string" },
+    "batches": { "type": "array" },
+    "progress": { "type": "object" },
+    "next_batch_available": { "type": "boolean" },
+    "human_gate_required": { "type": "boolean" },
+    "gate_classification": { "type": "object" },
+    "claim_boundary_ref": { "type": "string" },
+    "metrics": { "type": "object" },
+    "created_at": { "type": "string" }
+  }
+}

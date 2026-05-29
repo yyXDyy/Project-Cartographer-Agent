@@ -1,0 +1,80 @@
+{
+  "data_objects": [
+    {
+      "id": "go:data:create-user-request",
+      "path": "internal/model/user.go",
+      "symbol_name": "CreateUserRequest",
+      "object_type": "api_dto"
+    },
+    {
+      "id": "go:data:user-response",
+      "path": "internal/model/user.go",
+      "symbol_name": "UserResponse",
+      "object_type": "api_dto"
+    },
+    {
+      "id": "go:data:user-record",
+      "path": "internal/model/user.go",
+      "symbol_name": "UserRecord",
+      "object_type": "domain_model"
+    },
+    {
+      "id": "go:data:invoice-record",
+      "path": "internal/model/billing.go",
+      "symbol_name": "InvoiceRecord",
+      "object_type": "domain_model"
+    },
+    {
+      "id": "go:data:invoice-response",
+      "path": "internal/model/billing.go",
+      "symbol_name": "InvoiceResponse",
+      "object_type": "api_dto"
+    },
+    {
+      "id": "go:data:workspace-dto",
+      "path": "internal/model/workspace.go",
+      "symbol_name": "WorkspaceDTO",
+      "object_type": "api_dto"
+    },
+    {
+      "id": "go:data:audit-event",
+      "path": "internal/model/workspace.go",
+      "symbol_name": "AuditEvent",
+      "object_type": "event_payload"
+    },
+    {
+      "id": "go:data:report-dto",
+      "path": "internal/model/report.go",
+      "symbol_name": "ReportDTO",
+      "object_type": "api_dto"
+    },
+    {
+      "id": "go:interface:user-repository",
+      "path": "internal/repository/user_repository.go",
+      "symbol_name": "UserRepository",
+      "object_type": "domain_model",
+      "fixture_role": "interface_candidate"
+    },
+    {
+      "id": "go:interface:invoice-repository",
+      "path": "internal/repository/user_repository.go",
+      "symbol_name": "InvoiceRepository",
+      "object_type": "domain_model",
+      "fixture_role": "interface_candidate"
+    },
+    {
+      "id": "go:interface:report-repository",
+      "path": "internal/repository/report_repository.go",
+      "symbol_name": "ReportRepository",
+      "object_type": "domain_model",
+      "fixture_role": "interface_candidate"
+    },
+    {
+      "id": "go:interface:workspace-repository",
+      "path": "internal/repository/report_repository.go",
+      "symbol_name": "WorkspaceRepository",
+      "object_type": "domain_model",
+      "fixture_role": "interface_candidate"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "ts-router-project",
+  "private": true,
+  "dependencies": {
+    "express": "latest",
+    "zod": "latest",
+    "@acme/http-client": "latest"
+  },
+  "devDependencies": {
+    "typescript": "latest"
+  }
+}

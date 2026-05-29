@@ -1,0 +1,3 @@
+package traps
+
+func MockOnlyHandlerTrap() {}

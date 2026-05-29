@@ -1,0 +1,4 @@
+{
+  "route": "/api/not-a-real-route",
+  "handler": "not an entrypoint"
+}

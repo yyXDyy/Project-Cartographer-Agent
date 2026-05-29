@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Unknown Region Report",
+  "type": "object",
+  "required": ["artifact_type", "schema_version", "run_id", "unknown_regions"],
+  "properties": {
+    "artifact_type": { "const": "unknown-region-report" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string" },
+    "unknown_regions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["unknown_id", "path", "unknown_type", "reason", "file_count", "estimated_impact", "affected_consumer_agents", "required_resolution", "source_refs"],
+        "properties": {
+          "unknown_id": { "type": "string" },
+          "path": { "type": "string" },
+          "unknown_type": { "type": "string" },
+          "reason": { "type": "string" },
+          "file_count": { "type": "number" },
+          "estimated_impact": { "type": "string" },
+          "affected_consumer_agents": { "type": "array" },
+          "required_resolution": { "type": "string" },
+          "source_refs": { "type": "array" },
+          "deep_resolution_status": { "type": "string" },
+          "deep_resolution_reason": { "type": "string" }
+        }
+      }
+    }
+  }
+}

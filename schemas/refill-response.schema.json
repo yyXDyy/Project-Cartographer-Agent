@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Refill Response",
+  "type": "object",
+  "required": ["artifact_type", "schema_version", "run_id", "request_id", "status", "updated_artifacts", "new_unknown_regions", "resolved_unknown_regions", "still_blocking", "consumer_views_updated", "next_required_action", "failure_codes"],
+  "properties": {
+    "artifact_type": { "const": "project-cartographer-refill-response" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string" },
+    "request_id": { "type": "string" },
+    "status": { "enum": ["refilled", "still_blocked", "cannot_refill"] }
+  }
+}

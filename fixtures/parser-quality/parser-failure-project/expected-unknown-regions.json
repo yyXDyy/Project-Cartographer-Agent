@@ -1,0 +1,29 @@
+{
+  "expected_unknown_regions": [
+    {
+      "path": "src/broken.ts",
+      "unknown_type": "parser_missing",
+      "reason": "parser_failed"
+    },
+    {
+      "path": "src/broken-go.go",
+      "unknown_type": "parser_missing",
+      "reason": "parser_failed"
+    },
+    {
+      "path": "src/broken-js.js",
+      "unknown_type": "parser_missing",
+      "reason": "parser_failed"
+    },
+    {
+      "path": "src/broken-py.py",
+      "unknown_type": "parser_missing",
+      "reason": "parser_failed"
+    },
+    {
+      "path": "src/broken-tsx.tsx",
+      "unknown_type": "parser_missing",
+      "reason": "parser_failed"
+    }
+  ]
+}

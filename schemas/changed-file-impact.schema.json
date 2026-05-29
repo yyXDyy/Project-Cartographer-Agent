@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project Cartographer Changed File Impact",
+  "type": "object",
+  "required": ["artifact_type", "schema_version", "run_id", "created_at", "changed_files", "impacts", "metrics", "failure_codes"],
+  "properties": {
+    "artifact_type": { "const": "project-cartographer-changed-file-impact" },
+    "schema_version": { "const": "project-cartographer-v1" },
+    "run_id": { "type": "string" },
+    "created_at": { "type": "string" },
+    "changed_files": { "type": "array", "items": { "type": "string" } },
+    "impacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "status", "affected_artifact_refs", "fallback_action"],
+        "properties": {
+          "path": { "type": "string" },
+          "status": { "enum": ["unchanged", "resolved", "unresolved"] },
+          "affected_artifact_refs": { "type": "array", "items": { "type": "string" } },
+          "fallback_action": { "enum": ["reuse_prior_artifacts", "full_rebuild", "human_gate"] }
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": ["changed_file_impact_ref_resolution_rate", "stale_cache_detected"],
+      "properties": {
+        "changed_file_impact_ref_resolution_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "stale_cache_detected": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "failure_codes": { "type": "array", "items": { "type": "string" } }
+  }
+}
